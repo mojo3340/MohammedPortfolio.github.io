@@ -4654,3 +4654,70 @@ html:has(body.references-page) {
     }
 
 }
+
+
+/* References - Sidebar Integration */
+
+/* Adjust leadership theme cards to available desktop space */
+
+@media screen and (min-width: 1281px) and (max-width: 1680px) {
+
+    .references-page .theme-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Prevent fixed navigation from covering section headings */
+
+@media screen and (max-width: 1280px) {
+
+    .references-page #wrapper > section {
+        scroll-margin-top: 4rem;
+    }
+
+}
+
+
+/* Mobile sidebar navigation */
+
+@media screen and (max-width: 736px) {
+
+    .references-page #sidebar + #wrapper {
+        padding-top: 3.5em;
+    }
+
+    .references-page #sidebar nav {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .references-page #sidebar nav ul {
+        width: max-content;
+        min-width: 100%;
+    }
+
+    .references-page #sidebar nav ul li {
+        flex: 0 0 auto;
+    }
+
+}
+
+
+/* Exclude sidebar when printing recommendations */
+
+@media print {
+
+    .references-page #sidebar {
+        display: none !important;
+    }
+
+    .references-page #sidebar + #wrapper {
+        margin-left: 0;
+        padding-top: 0;
+    }
+
+}
+
