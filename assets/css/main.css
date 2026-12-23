@@ -4612,3 +4612,45 @@ html:has(body.references-page) {
     }
 
 }
+
+/* Profile Portrait */
+
+#one .profile-heading {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5em;
+    margin-bottom: 2.5em;
+}
+
+#one .profile-portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+#one .profile-heading h3 {
+    margin-bottom: 0;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 736px) {
+
+    #one .profile-heading {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 1.5em;
+    }
+
+    #one .profile-portrait {
+        width: 180px;
+        max-width: 100%;
+    }
+
+}
