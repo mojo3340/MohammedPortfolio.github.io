@@ -1,1052 +1,912 @@
 
-<!doctype html>
+<!DOCTYPE HTML>
+<!--
+    Hyperspace by HTML5 UP
+    html5up.net | @ajlkn
+    Free for personal and commercial use under the CCA 3.0 license
+-->
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Professional references for Mohammed Hussain: commercial finance, strategic partnering and leadership.">
-<meta name="robots" content="noindex,nofollow">
-<title>Mohammed Hussain | Leadership References</title>
-
-<style>
-:root {
-    --navy: #312450;
-    --ink: #ffffff;
-    --muted: rgba(255,255,255,.85);
-    --gold: #e2b4d3;
-    --accent: #ffffff;
-    --bg: #312450;
-    --line: rgba(255,255,255,.18);
-    --paper: rgba(255,255,255,.05);
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.75;
-}
-
-a { color: inherit; }
-
-button, select { font: inherit; }
-
-button { cursor: pointer; }
-
-button:focus-visible,
-a:focus-visible,
-summary:focus-visible {
-    outline: 3px solid var(--gold);
-    outline-offset: 4px;
-}
-
-[hidden] { display: none !important; }
-
-.shell {
-    max-width: 1160px;
-    margin: auto;
-    padding: 0 32px;
-}
-
-/* HEADER AND NAVIGATION */
-
-.top {
-    background: #312450;
-    border-bottom: 1px solid var(--line);
-}
-
-.top .shell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding-top: 22px;
-    padding-bottom: 22px;
-}
-
-.brand {
-    font-weight: 700;
-    color: #ffffff;
-}
-
-.brand em {
-    font-style: normal;
-    color: rgba(255,255,255,.85);
-    font-weight: 400;
-    margin-left: 12px;
-    font-size: .85rem;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-nav a {
-    text-decoration: none;
-    color: rgba(255,255,255,.75);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-nav a:hover { color: #ffffff; }
-
-/* HERO SECTION */
-
-.hero {
-    background-color: #5e42a6;
-    background-image: url('/assets/css/images/intro.svg');
-    background-position: center;
-    background-size: cover;
-    color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero .shell {
-    display: grid;
-    grid-template-columns: 1.25fr .85fr;
-    gap: 64px;
-    align-items: center;
-    padding-top: 72px;
-    padding-bottom: 68px;
-}
-
-.eyebrow {
-    color: rgba(255,255,255,.85);
-    text-transform: uppercase;
-    font-size: .76rem;
-    letter-spacing: .16em;
-    font-weight: 700;
-    margin: 0 0 18px;
-}
-
-h1, h2, h3, p { margin-top: 0; }
-
-h1 {
-    font-size: clamp(2.5rem,5vw,3.65rem);
-    line-height: 1.2;
-    font-weight: 700;
-    margin-bottom: 21px;
-    max-width: 690px;
-}
-
-.sub {
-    font-size: 1.18rem;
-    color: rgba(255,255,255,.85);
-    max-width: 600px;
-    margin: 0 0 29px;
-}
-
-/* BUTTONS – HYPERSPACE STYLE */
-
-.btn {
-    display: inline-flex;
-    text-decoration: none;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 22px;
-    border: 1px solid #ffffff;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    border-radius: 3em;
-    background: #ffffff;
-    color: #312450;
-    transition: background .2s, color .2s;
-}
-
-.btn:hover {
-    background: #f0eaf8;
-    color: #312450;
-}
-
-.btn.secondary {
-    background: transparent;
-    border-color: var(--line);
-    color: #ffffff;
-}
-
-.btn.secondary:hover {
-    background: #f0eaf8;
-    color: #312450;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.hero-quote {
-    border-left: 2px solid var(--gold);
-    padding: 0 0 0 27px;
-    margin: 0;
-}
-
-.mark {
-    font: 4.5rem/.7 Georgia, serif;
-    color: var(--gold);
-    display: block;
-    height: 42px;
-}
-
-.hero-quote blockquote {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(1.25rem,2.3vw,1.75rem);
-    line-height: 1.4;
-    margin: 0 0 24px;
-}
-
-.hero-quote .by {
-    font-weight: 700;
-    font-size: 1rem;
-    display: block;
-}
-
-.hero-quote small {
-    color: rgba(255,255,255,.85);
-    font-size: .88rem;
-}
-
-/* REFERENCE COUNTS */
-
-.facts {
-    background: #312450;
-    border-bottom: 1px solid var(--line);
-}
-
-.facts .shell {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    padding-top: 21px;
-    padding-bottom: 21px;
-}
-
-.fact {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 9px 24px;
-    border-left: 1px solid var(--line);
-}
-
-.fact:first-child {
-    border: none;
-    padding-left: 0;
-}
-
-.fact strong {
-    font-size: 2.4rem;
-    line-height: 1;
-    color: #ffffff;
-}
-
-.fact span {
-    font-size: .91rem;
-    color: var(--muted);
-    line-height: 1.3;
-    font-weight: 600;
-}
-
-/* LEADERSHIP THEMES */
-
-.section { padding: 60px 0; }
-
-#themes { background: #5052b5; }
-
-.section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 24px;
-    margin-bottom: 26px;
-}
-
-.section-head h2 {
-    font-size: 2.35rem;
-    line-height: 1.15;
-    font-weight: 700;
-    margin-bottom: 9px;
-}
-
-.section-head p {
-    color: var(--muted);
-    margin: 0;
-    max-width: 650px;
-    font-size: 1rem;
-}
-
-.theme-grid {
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-    gap: 12px;
-}
-
-.theme {
-    background: rgba(255,255,255,.05);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 21px 16px 18px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    min-height: 204px;
-    color: #ffffff;
-    transition: border-color .15s, transform .15s, background .15s;
-}
-
-.theme:hover {
-    border-color: #ffffff;
-    background: rgba(255,255,255,.15);
-    transform: translateY(-3px);
-}
-
-.theme.active {
-    background: rgba(255,255,255,.15);
-    border-color: #ffffff;
-}
-
-.theme .num {
-    font-size: .81rem;
-    color: var(--muted);
-    font-weight: 700;
-    display: block;
-    margin-bottom: 15px;
-}
-
-.theme strong {
-    font-size: 1.02rem;
-    line-height: 1.25;
-    display: block;
-    margin-bottom: 8px;
-}
-
-.theme .explain {
-    font-size: .86rem;
-    color: var(--muted);
-    line-height: 1.45;
-    margin-bottom: 14px;
-}
-
-.theme .view {
-    font-size: .82rem;
-    color: #ffffff;
-    font-weight: 700;
-    margin-top: auto;
-}
-
-/* RECOMMENDATIONS */
-
-#recommendations {
-    background: #237e72;
-    padding-top: 60px;
-}
-
-.toolbar {
-    background: rgba(255,255,255,.05);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 14px 17px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-
-.filters {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
-}
-
-.filter {
-    padding: 12px 18px;
-    border-radius: 3em;
-    border: 1px solid var(--line);
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #ffffff;
-    background: transparent;
-    font-weight: 700;
-}
-
-.filter[aria-pressed="true"] {
-    background: #ffffff;
-    color: #312450;
-}
-
-.filter:hover {
-    background: #f0eaf8;
-    color: #312450;
-}
-
-.toolbar-right {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.count {
-    font-size: .88rem;
-    color: #ffffff;
-}
-
-.clear {
-    color: #ffffff;
-    font-weight: 700;
-    background: none;
-    border: none;
-    text-decoration: underline;
-    font-size: .85rem;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 20px;
-    align-items: start;
-}
-
-.card {
-    background: rgba(255,255,255,.05);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 27px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-width: 0;
-}
-
-.card.featured {
-    border-top: 3px solid var(--gold);
-}
-
-.person {
-    display: flex;
-    gap: 15px;
-    align-items: flex-start;
-}
-
-.avatar {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: #ffffff;
-    color: #237e72;
-    font-size: .85rem;
-    font-weight: 700;
-}
-
-.person h3 {
-    font-size: 1.09rem;
-    line-height: 1.3;
-    margin: 0 0 3px;
-}
-
-.person .role {
-    font-size: .84rem;
-    color: var(--muted);
-    line-height: 1.4;
-}
-
-.context {
-    font-size: .85rem;
-    color: var(--muted);
-    margin-top: 5px;
-}
-
-.source {
-    font-size: .77rem;
-    font-weight: 700;
-    color: #ffffff;
-    background: rgba(255,255,255,.12);
-    border: 1px solid var(--line);
-    padding: 4px 8px;
-    border-radius: 4px;
-    white-space: nowrap;
-}
-
-.sources {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
-    align-items: center;
-}
-
-.date {
-    font-size: .78rem;
-    color: var(--muted);
-}
-
-.quote {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #ffffff;
-    font-size: 1.25rem;
-    line-height: 1.65;
-    padding: 0 0 0 18px;
-    border-left: 2px solid var(--gold);
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-.summary {
-    font-size: .94rem;
-    color: rgba(255,255,255,.9);
-    margin: 0;
-}
-
-.summary b {
-    color: #ffffff;
-    font-size: .82rem;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.tag {
-    border: 1px solid var(--line);
-    background: rgba(255,255,255,.12);
-    color: #ffffff;
-    border-radius: 4px;
-    font-size: .76rem;
-    font-weight: 700;
-    padding: 5px 9px;
-}
-
-.tag:hover {
-    background: rgba(255,255,255,.25);
-}
-
-.foot {
-    border-top: 1px solid var(--line);
-    padding-top: 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.read {
-    font-size: .9rem;
-    font-weight: 700;
-    color: #ffffff;
-    cursor: pointer;
-}
-
-.read:hover { text-decoration: underline; }
-
-.content {
-    white-space: pre-wrap;
-    font-size: .94rem;
-    color: rgba(255,255,255,.9);
-    line-height: 1.68;
-    margin-top: 13px;
-}
-
-.content-title {
-    margin-top: 18px;
-    font-size: .81rem;
-    text-transform: uppercase;
-    letter-spacing: .05em;
-    color: var(--muted);
-    font-weight: 700;
-}
-
-.profile {
-    font-size: .85rem;
-    color: var(--muted);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.empty {
-    padding: 36px;
-    border: 1px dashed var(--line);
-    grid-column: 1/-1;
-    text-align: center;
-}
-
-/* LINKEDIN FALLBACK */
-
-.top .link-fallback {
-    position: relative;
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    flex-wrap: wrap;
-    padding-top: 14px;
-    padding-bottom: 17px;
-    border-top: 1px solid var(--line);
-    background: #493382;
-}
-
-.link-fallback p {
-    font-size: .83rem;
-    color: var(--muted);
-    margin: 1px 0 0;
-}
-
-.link-copy {
-    display: flex;
-    flex: 1;
-    min-width: 230px;
-    gap: 7px;
-}
-
-.link-copy input {
-    flex: 1;
-    min-width: 0;
-    font: inherit;
-    font-size: .84rem;
-    padding: 8px;
-    border: 1px solid var(--line);
-    background: white;
-    border-radius: 4px;
-    color: #312450;
-}
-
-.link-copy button {
-    background: #ffffff;
-    color: #312450;
-    border: 0;
-    border-radius: 3em;
-    padding: 10px 17px;
-    white-space: nowrap;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.dismiss-link {
-    border: 0;
-    background: transparent;
-    color: #ffffff;
-    font-size: 1.4rem;
-}
-
-/* FOOTER */
-
-.closing {
-    background: #493382;
-    border-top: 1px solid var(--line);
-}
-
-.closing .shell {
-    padding-top: 35px;
-    padding-bottom: 35px;
-    display: flex;
-    justify-content: space-between;
-    gap: 26px;
-    align-items: center;
-}
-
-.closing p {
-    margin: 0;
-    font-size: .9rem;
-    color: var(--muted);
-    max-width: 720px;
-}
-
-.closing strong {
-    display: block;
-    color: #ffffff;
-    font-size: 1rem;
-}
-
-.closing .btn {
-    background: #ffffff;
-    color: #312450;
-    white-space: nowrap;
-}
-
-/* RESPONSIVE LAYOUT */
-
-@media (max-width: 950px) {
-    .theme-grid {
-        grid-template-columns: repeat(3,1fr);
-    }
-
-    .theme { min-height: 175px; }
-
-    .hero .shell { gap: 35px; }
-
-    .hero-quote { padding-left: 20px; }
-}
-
-@media (max-width: 680px) {
-    .shell {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .top .shell:not(.link-fallback) {
-        padding-top: 15px;
-        padding-bottom: 15px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 9px;
-    }
-
-    .brand em { display: none; }
-
-    nav {
-        flex-wrap: wrap;
-        gap: 10px 17px;
-    }
-
-    nav a {
-        font-size: 10px;
-        letter-spacing: .5px;
-    }
-
-    .hero .shell {
-        grid-template-columns: 1fr;
-        padding-top: 44px;
-        padding-bottom: 40px;
-        gap: 35px;
-    }
-
-    .hero-quote blockquote {
-        font-size: 1.5rem;
-    }
-
-    .facts .shell { gap: 0; }
-
-    .fact {
-        gap: 8px;
-        padding: 8px 9px;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .fact strong { font-size: 2rem; }
-
-    .fact span { font-size: .75rem; }
-
-    .section, #recommendations {
-        padding: 40px 0;
-    }
-
-    .section-head {
-        align-items: start;
-        flex-direction: column;
-    }
-
-    .section-head h2 { font-size: 2rem; }
-
-    .theme-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .theme {
-        min-height: 170px;
-        padding: 15px;
-    }
-
-    .theme:last-child {
-        grid-column: 1/-1;
-        min-height: 120px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .card { padding: 21px; }
-
-    .btn { letter-spacing: 1px; }
-
-    .filter {
-        padding: 9px 12px;
-        letter-spacing: .5px;
-    }
-
-    .closing .shell {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
-/* PRINT STYLING */
-
-@media print {
-    body, .hero, .facts, #themes,
-    #recommendations, .card, .theme {
-        background: #ffffff !important;
-        color: #312450 !important;
-        background-image: none !important;
-    }
-
-    body { font-size: 10pt; }
-
-    .top, nav, .actions, .toolbar, .theme .view,
-    .foot .profile, .closing, .clear {
-        display: none !important;
-    }
-
-    h1, h2, h3, p, .quote, .summary,
-    .summary b, .content, .context, .role,
-    .fact span, .fact strong, .theme strong,
-    .theme span, .source, .tag,
-    .content-title, .date, .eyebrow,
-    .avatar, .hero .sub, .section-head p {
-        color: #312450 !important;
-    }
-
-    .hero {
-        border-bottom: 2px solid #312450;
-    }
-
-    .hero .shell {
-        padding: 16px 0;
-        display: block;
-    }
-
-    .hero h1 { font-size: 32pt; }
-
-    .hero-quote { display: none; }
-
-    .facts .shell, .shell { padding: 0; }
-
-    .section, #recommendations { padding: 18px 0; }
-
-    .theme-grid {
-        grid-template-columns: repeat(5,1fr);
-    }
-
-    .theme {
-        min-height: 0;
-        padding: 8px;
-        break-inside: avoid;
-        border: 1px solid #ddd;
-    }
-
-    .theme .num { margin-bottom: 3px; }
-
-    .cards { display: block; }
-
-    .card {
-        margin: 0 0 12pt;
-        break-inside: avoid;
-        padding: 15pt;
-        border: 1px solid #ddd;
-    }
-
-    .quote { font-size: 14pt; }
-
-    .section-head h2 { font-size: 22pt; }
-
-    .facts .shell { padding: 10pt 0; }
-
-    .fact strong { font-size: 20pt; }
-
-    .card .content {
-        display: block;
-        font-size: 9pt;
-    }
-
-    .read { display: none; }
-
-    .card .content-title { margin-top: 8pt; }
-
-    .foot { display: block; }
-
-    .tag {
-        background: #ffffff;
-        border: 1px solid #ccc;
-        padding: 2px 4px;
-    }
-}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Professional references for Mohammed Hussain: commercial finance, strategic partnering and leadership.">
+    <meta name="robots" content="noindex,nofollow">
+
+    <title>Mohammed Hussain | Leadership References</title>
+
+    <!-- SHARED WEBSITE STYLES -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+
+    <!-- REFERENCES PAGE SPECIFIC STYLES -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .references-page {
+            color: rgba(255,255,255,.87);
+        }
+
+        .references-page [hidden] {
+            display: none !important;
+        }
+
+        .references-page :focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 4px;
+        }
+
+        .references-page #header nav a {
+            color: rgba(255,255,255,.8);
+        }
+
+        .references-page #header nav a.active,
+        .references-page #header nav a:hover {
+            color: #fff;
+        }
+
+        .references-page #header .title {
+            white-space: nowrap;
+        }
+
+        /* INTRODUCTION */
+
+        .references-page .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .85fr;
+            gap: 3em;
+            align-items: center;
+        }
+
+        .references-page .hero-grid h1 {
+            line-height: 1.2;
+        }
+
+        .references-page #intro .eyebrow {
+            font-size: .75em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            margin-bottom: 1em;
+        }
+
+        .references-page #intro .sub {
+            margin-bottom: 1.5em;
+        }
+
+        .references-page .hero-quote {
+            margin: 0;
+        }
+
+        .references-page .hero-quote blockquote {
+            font-size: 1.3em;
+            line-height: 1.5;
+            margin-bottom: 1em;
+            color: #fff;
+        }
+
+        .references-page .hero-quote cite {
+            display: block;
+            font-style: normal;
+            line-height: 1.5;
+        }
+
+        .references-page .hero-quote small {
+            font-size: .83em;
+        }
+
+        .references-page .actions {
+            flex-wrap: wrap;
+            row-gap: .6em;
+            margin-bottom: 0;
+        }
+
+        .references-page .button,
+        .references-page button {
+            max-width: 100%;
+        }
+
+        /* REFERENCE STATISTICS */
+
+        .references-page .facts > .inner {
+            padding-top: 1.25em;
+            padding-bottom: 1.25em;
+        }
+
+        .references-page .fact-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+        }
+
+        .references-page .fact {
+            display: flex;
+            gap: .8em;
+            align-items: center;
+            padding: .35em 1.25em;
+            border-left: 1px solid rgba(255,255,255,.15);
+        }
+
+        .references-page .fact:first-child {
+            border-left: 0;
+            padding-left: 0;
+        }
+
+        .references-page .fact strong {
+            font-size: 2.25em;
+            line-height: 1;
+        }
+
+        .references-page .fact span {
+            font-size: .85em;
+            line-height: 1.4;
+        }
+
+        /* LEADERSHIP THEMES */
+
+        .references-page .section-intro {
+            margin-bottom: 1.5em;
+            max-width: 44em;
+        }
+
+        .references-page .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            gap: .75em;
+            margin-bottom: 2em;
+        }
+
+        /*
+            Override global button sizing only for theme selectors,
+            tags and secondary filter controls.
+        */
+
+        .references-page button.theme,
+        .references-page button.tag,
+        .references-page button.clear {
+            font: inherit;
+            line-height: 1.5;
+            letter-spacing: normal;
+            height: auto;
+            white-space: normal;
+            text-transform: none;
+            text-align: left;
+            color: inherit !important;
+            background: rgba(255,255,255,.05);
+            border-radius: .25em;
+        }
+
+        .references-page button.theme:after,
+        .references-page button.tag:after,
+        .references-page button.clear:after {
+            display: none;
+        }
+
+        .references-page button.theme {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1em;
+            gap: .5em;
+            min-width: 0;
+        }
+
+        .references-page button.theme:hover,
+        .references-page button.theme.active {
+            background: rgba(255,255,255,.15);
+            border-color: #fff !important;
+        }
+
+        .references-page .theme .num {
+            font-size: .78em;
+        }
+
+        .references-page .theme strong {
+            font-size: 1em;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .references-page .theme .explain {
+            font-size: .85em;
+        }
+
+        .references-page .theme .view {
+            font-size: .78em;
+            font-weight: bold;
+            margin-top: auto;
+            padding-top: .5em;
+            color: #fff;
+        }
+
+        /* RECOMMENDATION FILTERS */
+
+        .references-page .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75em;
+            flex-wrap: wrap;
+            margin-bottom: 1em;
+        }
+
+        .references-page .filters,
+        .references-page .toolbar-right {
+            display: flex;
+            gap: .5em;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .references-page .filter {
+            padding: 0 1.7em;
+        }
+
+        .references-page .filter[aria-pressed="false"] {
+            background: transparent;
+            color: #fff !important;
+        }
+
+        .references-page .filter[aria-pressed="true"] {
+            border-color: #fff !important;
+        }
+
+        .references-page .count {
+            font-size: .85em;
+        }
+
+        .references-page button.clear {
+            font-size: .85em;
+            background: transparent;
+            padding: .25em .5em;
+        }
+
+        /* RECOMMENDATION CARDS */
+
+        .references-page .cards {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 1em;
+            align-items: start;
+            margin-bottom: 2em;
+        }
+
+        .references-page .card {
+            display: flex;
+            flex-direction: column;
+            gap: .9em;
+            min-width: 0;
+            margin: 0;
+            background: rgba(255,255,255,.05);
+        }
+
+        .references-page .card.featured {
+            border-top-width: 3px;
+            border-top-color: rgba(255,255,255,.7);
+        }
+
+        .references-page .person {
+            display: flex;
+            align-items: flex-start;
+            gap: .8em;
+        }
+
+        .references-page .person > div:last-child {
+            min-width: 0;
+        }
+
+        .references-page .person h3 {
+            margin: 0 0 .15em;
+        }
+
+        .references-page .avatar {
+            display: grid;
+            place-items: center;
+            width: 2.65em;
+            height: 2.65em;
+            flex: 0 0 2.65em;
+            border-radius: 50%;
+            background: #fff;
+            color: #242424;
+            font-weight: bold;
+        }
+
+        .references-page .role,
+        .references-page .context,
+        .references-page .date,
+        .references-page .profile {
+            font-size: .85em;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .references-page .sources,
+        .references-page .tags {
+            display: flex;
+            gap: .35em;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .references-page .source,
+        .references-page .tag {
+            padding: .2em .55em;
+            font-size: .75em;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: .25em;
+        }
+
+        .references-page button.tag {
+            padding: .3em .6em;
+            font-size: .78em;
+        }
+
+        .references-page button.tag:hover {
+            background: rgba(255,255,255,.2);
+        }
+
+        .references-page .quote {
+            font-size: 1.12em;
+            margin: 0;
+            padding: .35em 0 .35em 1em;
+            color: #fff;
+            overflow-wrap: anywhere;
+        }
+
+        .references-page .summary {
+            margin: 0;
+            font-size: .93em;
+        }
+
+        .references-page .foot {
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding-top: .85em;
+            display: grid;
+            gap: .65em;
+        }
+
+        .references-page details summary {
+            display: list-item;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .references-page details summary:hover {
+            text-decoration: underline;
+        }
+
+        .references-page .content-title {
+            font-size: .8em;
+            font-weight: bold;
+            margin-top: 1em;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        .references-page .content {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-top: .65em;
+            font-size: .95em;
+        }
+
+        .references-page .empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 1.5em;
+        }
+
+        .references-page .empty p {
+            margin-bottom: .75em;
+        }
+
+        /* FOOTER */
+
+        .references-page .closing-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5em;
+            flex-wrap: wrap;
+        }
+
+        .references-page .closing-grid p {
+            max-width: 46em;
+            margin: 0;
+        }
+
+        /* LINKEDIN FALLBACK */
+
+        .references-page #linkedin-fallback > .inner {
+            padding-top: 1em;
+            padding-bottom: 1em;
+        }
+
+        .references-page .linkedin-row {
+            display: flex;
+            gap: 1em;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .references-page .linkedin-row p {
+            margin: 0;
+        }
+
+        .references-page .link-copy {
+            display: flex;
+            gap: .5em;
+            flex: 1;
+            min-width: min(100%,20em);
+            flex-wrap: wrap;
+        }
+
+        .references-page .link-copy input {
+            min-width: 0;
+            flex: 1;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 980px) {
+
+            .references-page .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2em;
+            }
+
+            .references-page .theme-grid {
+                grid-template-columns: repeat(3,minmax(0,1fr));
+            }
+
+            .references-page .cards {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 736px) {
+
+            .references-page .fact {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: .25em .6em;
+                gap: .4em;
+            }
+
+            .references-page .fact strong {
+                font-size: 1.9em;
+            }
+
+            .references-page .fact span {
+                font-size: .75em;
+            }
+
+            .references-page .theme-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .references-page .theme:last-child {
+                grid-column: 1/-1;
+            }
+
+            .references-page #header .title {
+                white-space: normal;
+            }
+
+            .references-page #header > nav > ul > li {
+                margin-left: .75em;
+            }
+
+            .references-page #header > nav > ul > li:first-child {
+                margin-left: 0;
+            }
+
+            .references-page #header > nav > ul > li a {
+                letter-spacing: .1em;
+            }
+
+            .references-page .closing-grid .button {
+                white-space: normal;
+                line-height: 1.5;
+                height: auto;
+                padding: .9em 1.4em;
+            }
+
+        }
+
+        /* PRINT / SAVE AS PDF */
+
+        @media print {
+
+            body.references-page,
+            .references-page .wrapper {
+                background: #fff !important;
+                background-image: none !important;
+                color: #222 !important;
+            }
+
+            .references-page h1,
+            .references-page h2,
+            .references-page h3,
+            .references-page strong,
+            .references-page b,
+            .references-page .quote,
+            .references-page .content,
+            .references-page .summary,
+            .references-page details summary,
+            .references-page .theme .view {
+                color: #222 !important;
+            }
+
+            .references-page #header,
+            .references-page #linkedin-fallback,
+            .references-page .actions,
+            .references-page .toolbar,
+            .references-page .hero-quote,
+            .references-page #footer,
+            .references-page .profile,
+            .references-page .theme .view {
+                display: none !important;
+            }
+
+            .references-page .wrapper > .inner {
+                padding: 1em 0 !important;
+                width: 100%;
+            }
+
+            .references-page .hero-grid,
+            .references-page .cards {
+                display: block;
+            }
+
+            .references-page .theme-grid {
+                grid-template-columns: repeat(5,minmax(0,1fr));
+            }
+
+            .references-page .card {
+                display: block;
+                background: #fff;
+                border: 1px solid #ccc;
+                margin: 0 0 1em;
+                break-inside: avoid;
+            }
+
+            .references-page .card > * {
+                margin-bottom: .6em;
+            }
+
+            .references-page button.theme,
+            .references-page button.tag {
+                background: #fff;
+                color: #222 !important;
+                border: 1px solid #ccc !important;
+            }
+
+            .references-page .source {
+                background: #fff;
+                border-color: #ccc;
+                color: #222;
+            }
+
+        }
+    </style>
 </head>
 
-<body>
+<body class="references-page">
 
-<header class="top">
-    <div class="shell">
-        <div class="brand">
-            Mohammed Hussain <em>Strategic Finance</em>
-        </div>
+    <!-- HEADER -->
 
-        <nav aria-label="Page navigation">
-            <a href="/">Home</a>
-            <a href="#themes">Leadership themes</a>
-            <a href="#recommendations">References</a>
-            <a href="https://www.linkedin.com/in/mohammedafhussain/"
-               target="_blank"
-               rel="noopener noreferrer"
-               id="linkedin-header">LinkedIn</a>
-        </nav>
-    </div>
+    <header id="header">
 
-    <div class="shell link-fallback" id="linkedin-fallback" hidden>
-        <div>
-            <strong>LinkedIn profile</strong>
-            <p>If your preview blocks new tabs, copy this address into your browser.</p>
-        </div>
-
-        <div class="link-copy">
-            <input aria-label="LinkedIn profile URL"
-                   id="linkedin-url"
-                   readonly
-                   value="https://www.linkedin.com/in/mohammedafhussain/">
-            <button type="button" id="copy-linkedin">Copy link</button>
-        </div>
-
-        <button type="button"
-                class="dismiss-link"
-                id="dismiss-linkedin"
-                aria-label="Dismiss LinkedIn link">×</button>
-    </div>
-</header>
-
-<main>
-
-    <section class="hero">
-        <div class="shell">
-            <div>
-                <p class="eyebrow">Professional references</p>
-
-                <h1>Leadership, in the words of others.</h1>
-
-                <p class="sub">
-                    A record of how I partner with stakeholders, lead commercial finance initiatives and help others develop — through recommendations from colleagues, leaders and clients.
-                </p>
-
-                <div class="actions">
-                    <a class="btn" href="#recommendations">
-                        Explore recommendations
-                    </a>
-                    <button class="btn secondary" id="print">
-                        Print portfolio
-                    </button>
-                </div>
-            </div>
-
-            <div class="hero-quote">
-                <span class="mark" aria-hidden="true">“</span>
-                <blockquote>
-                    I have no hesitation in recommending Mohammed for any role that requires strategic financial leadership, analytical thinking, and project management excellence.
-                </blockquote>
-                <span class="by">Pratik Goyal</span>
-                <small>VP of Strategic Finance, Builder.ai · Written reference</small>
-            </div>
-        </div>
-    </section>
-
-    <section class="facts" aria-label="Reference collection">
-        <div class="shell">
-            <div class="fact">
-                <strong>7</strong>
-                <span>Distinct reference<br>sources</span>
-            </div>
-
-            <div class="fact">
-                <strong>5</strong>
-                <span>LinkedIn<br>recommendations</span>
-            </div>
-
-            <div class="fact">
-                <strong>3</strong>
-                <span>Formal written<br>recommendations</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="themes">
-        <div class="shell">
-            <div class="section-head">
-                <div>
-                    <h2>What the references demonstrate</h2>
-                    <p>Five recurring qualities, mapped to the specific evidence behind them. Select a theme to explore supporting references.</p>
-                </div>
-            </div>
-
-            <div class="theme-grid" id="themes-grid"></div>
-        </div>
-    </section>
-
-    <section class="section references" id="recommendations">
-        <div class="shell">
-
-            <div class="section-head">
-                <div>
-                    <h2>Recommendations</h2>
-                    <p>Read the evidence directly, with excerpts and editorial summaries clearly separated from the original recommendation text.</p>
-                </div>
-            </div>
-
-            <div class="toolbar">
-                <div class="filters" aria-label="Filter by source">
-                    <button class="filter"
-                            data-type="All"
-                            aria-pressed="true">All sources</button>
-
-                    <button class="filter"
-                            data-type="Written reference"
-                            aria-pressed="false">Written letters</button>
-
-                    <button class="filter"
-                            data-type="LinkedIn"
-                            aria-pressed="false">LinkedIn</button>
-                </div>
-
-                <div class="toolbar-right">
-                    <span class="count" id="count" aria-live="polite"></span>
-                    <button class="clear" id="clear" hidden>Clear theme</button>
-                </div>
-            </div>
-
-            <div class="cards" id="cards"></div>
-
-        </div>
-    </section>
-
-</main>
-
-<footer class="closing">
-    <div class="shell">
-
-        <p>
-            <strong>Source transparency</strong>
-            LinkedIn recommendations are reproduced from my profile. Written letters are transcribed from the supplied originals with personal contact details omitted. Rajat’s formal letter and LinkedIn recommendation are grouped together. Original signed letters are available on request.
-        </p>
-
-        <a class="btn"
-           href="https://www.linkedin.com/in/mohammedafhussain/details/recommendations/"
-           target="_blank"
-           rel="noopener">
-            View LinkedIn recommendations
+        <a href="../index.html" class="title">
+            Mohammed Hussain
         </a>
 
-    </div>
-</footer>
+        <nav aria-label="Page navigation">
+            <ul>
+                <li>
+                    <a href="../index.html">Home</a>
+                </li>
 
-<script>
+                <li>
+                    <a href="#themes">Leadership themes</a>
+                </li>
 
-/* RECOMMENDATION DATA */
+                <li>
+                    <a class="active" href="#recommendations">
+                        References
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.linkedin.com/in/mohammedafhussain/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       id="linkedin-header">
+                        LinkedIn
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main id="wrapper">
+
+        <!-- LINKEDIN FALLBACK -->
+
+        <section class="wrapper style1-alt"
+                 id="linkedin-fallback"
+                 hidden>
+
+            <div class="inner linkedin-row">
+
+                <div>
+                    <strong>LinkedIn profile</strong>
+                    <p>Copy this address if a new tab is blocked.</p>
+                </div>
+
+                <div class="link-copy">
+
+                    <input
+                        type="text"
+                        aria-label="LinkedIn profile URL"
+                        id="linkedin-url"
+                        readonly
+                        value="https://www.linkedin.com/in/mohammedafhussain/">
+
+                    <button type="button" id="copy-linkedin">
+                        Copy link
+                    </button>
+
+                </div>
+
+                <button type="button"
+                        id="dismiss-linkedin"
+                        aria-label="Dismiss LinkedIn link">
+                    Close
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+
+        <section id="intro" class="wrapper style1">
+
+            <div class="inner hero-grid">
+
+                <div>
+
+                    <p class="eyebrow">
+                        Professional references
+                    </p>
+
+                    <h1>
+                        Leadership, in the words of others.
+                    </h1>
+
+                    <p class="sub">
+                        A record of how I partner with stakeholders,
+                        lead commercial finance initiatives and help
+                        others develop — through recommendations
+                        from colleagues, leaders and clients.
+                    </p>
+
+                    <ul class="actions">
+
+                        <li>
+                            <a class="button primary"
+                               href="#recommendations">
+                                Explore recommendations
+                            </a>
+                        </li>
+
+                        <li>
+                            <button type="button"
+                                    class="button"
+                                    id="print">
+                                <span class="icon solid fa-print"
+                                      aria-hidden="true"></span>
+                                Print portfolio
+                            </button>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <div class="hero-quote">
+
+                    <blockquote>
+                        I have no hesitation in recommending
+                        Mohammed for any role that requires
+                        strategic financial leadership,
+                        analytical thinking, and project
+                        management excellence.
+                    </blockquote>
+
+                    <cite>
+                        <strong>Pratik Goyal</strong><br>
+                        <small>
+                            VP of Strategic Finance, Builder.ai
+                            · Written reference
+                        </small>
+                    </cite>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="wrapper alt facts"
+                 aria-label="Reference collection">
+
+            <div class="inner fact-grid">
+
+                <div class="fact">
+                    <strong>7</strong>
+                    <span>Distinct reference<br>sources</span>
+                </div>
+
+                <div class="fact">
+                    <strong>5</strong>
+                    <span>LinkedIn<br>recommendations</span>
+                </div>
+
+                <div class="fact">
+                    <strong>3</strong>
+                    <span>Formal written<br>recommendations</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LEADERSHIP THEMES -->
+
+        <section class="wrapper style2" id="themes">
+
+            <div class="inner">
+
+                <h2>What the references demonstrate</h2>
+
+                <p class="section-intro">
+                    Five recurring qualities, mapped to the specific
+                    evidence behind them. Select a theme to explore
+                    supporting references.
+                </p>
+
+                <div class="theme-grid" id="themes-grid"></div>
+
+            </div>
+
+        </section>
+
+        <!-- RECOMMENDATIONS -->
+
+        <section class="wrapper style4" id="recommendations">
+
+            <div class="inner">
+
+                <h2>Recommendations</h2>
+
+                <p class="section-intro">
+                    Read the evidence directly, with excerpts
+                    and editorial summaries clearly separated
+                    from the original recommendation text.
+                </p>
+
+                <div class="toolbar box">
+
+                    <div class="filters"
+                         aria-label="Filter by source">
+
+                        <button class="button filter"
+                                type="button"
+                                data-type="All"
+                                aria-pressed="true">
+                            All sources
+                        </button>
+
+                        <button class="button filter"
+                                type="button"
+                                data-type="Written reference"
+                                aria-pressed="false">
+                            Written letters
+                        </button>
+
+                        <button class="button filter"
+                                type="button"
+                                data-type="LinkedIn"
+                                aria-pressed="false">
+                            LinkedIn
+                        </button>
+
+                    </div>
+
+                    <div class="toolbar-right">
+
+                        <span class="count"
+                              id="count"
+                              aria-live="polite"></span>
+
+                        <button class="clear"
+                                type="button"
+                                id="clear"
+                                hidden>
+                            Clear theme
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="cards" id="cards"></div>
+
+                <noscript>
+                    <p>
+                        To view the interactive recommendations,
+                        enable JavaScript or
+                        <a href="https://www.linkedin.com/in/mohammedafhussain/details/recommendations/">
+                            view LinkedIn recommendations
+                        </a>.
+                    </p>
+                </noscript>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer id="footer" class="wrapper style1-alt">
+
+        <div class="inner closing-grid">
+
+            <p>
+                <strong>Source transparency</strong><br>
+
+                LinkedIn recommendations are reproduced from my profile.
+                Written letters are transcribed from the supplied originals
+                with personal contact details omitted. Rajat’s formal letter
+                and LinkedIn recommendation are grouped together.
+                Original signed letters are available on request.
+            </p>
+
+            <a class="button"
+               href="https://www.linkedin.com/in/mohammedafhussain/details/recommendations/"
+               target="_blank"
+               rel="noopener noreferrer">
+                View LinkedIn recommendations
+            </a>
+
+        </div>
+
+    </footer>
+
+    <!-- RECOMMENDATION DATA AND INTERACTIVITY -->
+
+    <script>
+
+/* =========================================================
+   RECOMMENDATION DATA
+   ========================================================= */
 
 window.references = [
+
     {
         "id": "pratik",
         "name": "Pratik Goyal",
@@ -1265,32 +1125,47 @@ Kind regards,`
         ],
         "url": "https://www.linkedin.com/in/khadim-hussain-02372740/"
     }
+
 ];
 
-/* LEADERSHIP THEMES AND INTERACTIVE FILTERS */
+
+/* =========================================================
+   LEADERSHIP THEMES
+   ========================================================= */
 
 const themes = [
+
     [
         "Commercial strategy",
         "Revenue, liquidity and commercially grounded decisions"
     ],
+
     [
         "Stakeholder influence",
         "Clear communication and cross-functional alignment"
     ],
+
     [
         "Finance transformation",
         "Models, reporting and continuous improvement"
     ],
+
     [
         "Developing others",
         "Coaching, knowledge-sharing and capability building"
     ],
+
     [
         "Trusted leadership",
         "Dependability, judgement and emotional intelligence"
     ]
+
 ];
+
+
+/* =========================================================
+   INTERACTIVE FILTERS
+   ========================================================= */
 
 let theme = null;
 let type = "All";
@@ -1308,18 +1183,28 @@ const e = s => String(s ?? "").replace(
     }[x])
 );
 
+
 function setTheme(t, scroll = true) {
+
     theme = theme === t ? null : t;
 
     render();
 
     if (scroll) {
+
         $("#recommendations").scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
+
     }
+
 }
+
+
+/* =========================================================
+   RENDER RECOMMENDATIONS
+   ========================================================= */
 
 function render() {
 
@@ -1329,6 +1214,7 @@ function render() {
     );
 
     $("#themes-grid").innerHTML = themes.map(([t,d]) => `
+
         <button class="theme ${theme === t ? 'active' : ''}"
                 data-theme="${e(t)}"
                 aria-pressed="${theme === t}">
@@ -1345,6 +1231,7 @@ function render() {
             <span class="view">Explore evidence</span>
 
         </button>
+
     `).join("");
 
     $("#count").textContent =
@@ -1358,9 +1245,10 @@ function render() {
     );
 
     $("#cards").innerHTML = entries.length
+
         ? entries.map(r => `
 
-        <article class="card ${
+        <article class="card box ${
             ["pratik","rajat"].includes(r.id) ? "featured" : ""
         }">
 
@@ -1438,12 +1326,21 @@ function render() {
         `).join("")
 
         : `<div class="empty">
+
             <p>No references match these filters.</p>
-            <button class="filter" id="reset">
+
+            <button class="button filter" id="reset">
                 Show all recommendations
             </button>
+
         </div>`;
+
 }
+
+
+/* =========================================================
+   EVENT HANDLERS
+   ========================================================= */
 
 document.addEventListener("click", ev => {
 
@@ -1472,6 +1369,7 @@ document.addEventListener("click", ev => {
     }
 
     if (b.id === "print") {
+
         theme = null;
         type = "All";
 
@@ -1482,13 +1380,17 @@ document.addEventListener("click", ev => {
         );
 
         window.print();
+
     }
 
 });
 
 render();
 
-/* LINKEDIN NAVIGATION */
+
+/* =========================================================
+   LINKEDIN NAVIGATION
+   ========================================================= */
 
 const linkedinLink =
     document.getElementById("linkedin-header");
@@ -1512,23 +1414,32 @@ document.getElementById("copy-linkedin")
         const btn = document.getElementById("copy-linkedin");
 
         try {
+
             await navigator.clipboard.writeText(field.value);
             btn.textContent = "Copied";
+
         } catch {
+
             field.focus();
             field.select();
 
             try {
+
                 btn.textContent = document.execCommand("copy")
                     ? "Copied"
                     : "Select and copy";
+
             } catch {
+
                 btn.textContent = "Select and copy";
+
             }
+
         }
+
     });
 
-</script>
+    </script>
 
 </body>
 </html>
