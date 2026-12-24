@@ -1,282 +1,143 @@
-/* =========================================================
-   INTERACTIVE FILTERS
-   ========================================================= */
+// Match filter buttons to the themes in the source records.
+const records = window.references;
+const topics = {
+  All: [],
+  Leadership: ['Trusted leadership'],
+  Analysis: ['Finance transformation', 'Commercial strategy'],
+  Communication: ['Stakeholder influence'],
+  Mentoring: ['Developing others']
+};
 
-(() => {
-    const references = window.references;
-    const themes = window.referenceThemes;
+// Reader layout and selection.
+const people = document.querySelector('#people');
+const preview = document.querySelector('#preview');
+const filters = document.querySelector('#filters');
+const mobile = matchMedia('(max-width: 950px)');
+let pinned;
+let selected;
 
-let theme = null;
-let type = "All";
-
-const $ = s => document.querySelector(s);
-
-const e = s => String(s ?? "").replace(
-    /[&<>"']/g,
-    x => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    }[x])
-);
-
-
-function setTheme(t, scroll = true) {
-
-    theme = theme === t ? null : t;
-
-    render();
-
-    if (scroll) {
-
-        $("#recommendations").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-    }
-
+// Insert text without interpreting it as HTML.
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
 }
 
+// Show the selected source alongside the list or under its mobile row.
+function show(person) {
+  if (selected === person) return;
+  selected = person;
+  const row = people.querySelector('[data-id="' + person.id + '"]');
+  people.querySelector('.selected')?.classList.remove('selected');
+  row.classList.add('selected');
+  if (mobile.matches) row.after(preview);
+  preview.scrollTop = 0;
+  preview.replaceChildren(element('h2', person.name), element('p', person.role),
+    element('blockquote', '“' + person.quote + '”'));
+  // LinkedIn provides a section link. Keep written letters distinct.
+  const sources = element('div', '', 'reference-sources');
+  for (const source of person.sources) {
+    if (source === 'LinkedIn') {
+      const link = element('a', 'View recommendations on LinkedIn ↗');
+      link.href = 'https://www.linkedin.com/in/mohammedafhussain/details/recommendations/';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      sources.append(link);
+    } else {
+      sources.append(element('span', source));
+    }
+  }
+  preview.append(sources);
 
-/* =========================================================
-   RENDER RECOMMENDATIONS
-   ========================================================= */
-
-function render() {
-
-    const entries = references.filter(
-        r => (type === "All" || r.sources.includes(type))
-          && (!theme || r.themes.includes(theme))
-    );
-
-    $("#themes-grid").innerHTML = themes.map(([t,d]) => `
-
-        <button class="theme ${theme === t ? 'active' : ''}"
-                data-theme="${e(t)}"
-                aria-pressed="${theme === t}">
-
-            <span class="num">
-                ${references.filter(r => r.themes.includes(t)).length}
-                supporting references
-            </span>
-
-            <strong>${e(t)}</strong>
-
-            <span class="explain">${e(d)}</span>
-
-            <span class="view">Explore evidence</span>
-
-        </button>
-
-    `).join("");
-
-    $("#count").textContent =
-        entries.length + " of " + references.length +
-        " references" + (theme ? " · " + theme : "");
-
-    $("#clear").hidden = !theme;
-
-    document.querySelectorAll(".filter").forEach(
-        b => b.setAttribute("aria-pressed", b.dataset.type === type)
-    );
-
-    $("#cards").innerHTML = entries.length
-
-        ? entries.map(r => `
-
-        <article class="card box ${
-            ["pratik","rajat"].includes(r.id) ? "featured" : ""
-        }">
-
-            <div class="person">
-
-                <div class="avatar" aria-hidden="true">
-                    ${e(r.initials)}
-                </div>
-
-                <div>
-                    <h3>${e(r.name)}</h3>
-                    <div class="role">${e(r.role)}</div>
-                    <div class="context">${e(r.context)}</div>
-                </div>
-
-            </div>
-
-            <div class="sources">
-
-                ${r.sources.map(s =>
-                    '<span class="source">' + e(s) + '</span>'
-                ).join("")}
-
-                ${r.date
-                    ? '<span class="date">' + e(r.date) + '</span>'
-                    : ""
-                }
-
-            </div>
-
-            <blockquote class="quote">“${e(r.quote)}”</blockquote>
-
-            <p class="summary">
-                <b>Leadership evidence: </b>${e(r.summary)}
-            </p>
-
-            <div class="tags">
-
-                ${r.themes.map(t =>
-                    '<button class="tag" data-theme="' +
-                    e(t) + '">' + e(t) + '</button>'
-                ).join("")}
-
-            </div>
-
-            <div class="foot">
-
-                <details>
-
-                    <summary class="read">
-                        Read full recommendation${r.texts.length > 1 ? "s" : ""}
-                    </summary>
-
-                    ${r.texts.map(t =>
-                        '<div class="content-title">' +
-                        e(t.title) +
-                        '</div><div class="content">' +
-                        e(t.text) +
-                        '</div>'
-                    ).join("")}
-
-                </details>
-
-                ${r.url
-                    ? '<a class="profile" href="' +
-                      e(r.url) +
-                      '" target="_blank" rel="noopener">Recommender’s LinkedIn profile</a>'
-                    : ""
-                }
-
-            </div>
-
-        </article>
-
-        `).join("")
-
-        : `<div class="empty">
-
-            <p>No references match these filters.</p>
-
-            <button class="button filter" id="reset">
-                Show all recommendations
-            </button>
-
-        </div>`;
-
+  // A single source can have multiple letters.
+  for (const entry of person.texts) {
+    const details = element('details');
+    details.append(element('summary', entry.title), element('p', entry.text, 'letter'));
+    details.addEventListener('toggle', () => {
+      if (details.open && details.isConnected) pin(person);
+    });
+    preview.append(details);
+  }
+  const release = element('button', 'Unpin preview', 'unpin');
+  release.hidden = !pinned;
+  release.onclick = unpin;
+  preview.append(release);
 }
 
+// Keep a chosen preview open while browsing other names.
+function pin(person) {
+  pinned = person;
+  show(person);
+  preview.querySelector('.unpin').hidden = false;
+  for (const row of people.querySelectorAll('.person')) {
+    row.setAttribute('aria-pressed', String(row.dataset.id === person.id));
+  }
+}
 
-/* =========================================================
-   EVENT HANDLERS
-   ========================================================= */
+function unpin() {
+  pinned = null;
+  preview.querySelector('.unpin').hidden = true;
+  people.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+}
 
-document.addEventListener("click", ev => {
+// Rebuild the matching rows and select the first result.
+function filter(topic) {
+  pinned = null;
+  for (const button of filters.children) {
+    button.setAttribute('aria-pressed', String(button.textContent === topic));
+  }
+  const matches = records.filter(person => topic === 'All' ||
+    person.themes.some(theme => topics[topic].includes(theme)));
+  people.replaceChildren();
+  for (const person of matches) {
+    const { skill, excerpt } = person;
+    const row = element('button', '', 'person');
+    row.dataset.id = person.id;
+    row.setAttribute('aria-pressed', 'false');
+    row.setAttribute('aria-controls', 'preview');
+    const info = element('span');
+    info.append(element('strong', person.name), element('span', skill, 'badge'),
+      element('span', person.role, 'role'), element('em', '“' + excerpt + '”'));
+    row.append(element('span', person.initials, 'initials'), info);
+    const peek = () => { if (!mobile.matches && !pinned) show(person); };
+    row.onmouseenter = peek;
+    row.onfocus = peek;
+    row.onclick = () => { if (pinned === person) unpin(); else pin(person); };
+    people.append(row);
+  }
+  selected = null;
+  show(matches[0]);
+}
 
-    const b = ev.target.closest("button");
+// Build the filter controls once.
+for (const topic of Object.keys(topics)) {
+  const button = element('button', topic, 'pill');
+  button.onclick = () => filter(topic);
+  filters.append(button);
+}
+mobile.onchange = () => {
+  const anchor = mobile.matches ? people.querySelector('.selected') : people;
+  anchor.after(preview);
+};
+filter('All');
 
-    if (!b) return;
+// Count both kinds of recommendation.
+const entries = records.flatMap(person => person.texts);
+const linked = entries.filter(entry => entry.title.includes('LinkedIn')).length;
+document.querySelector('#counts').textContent =
+  records.length + ' sources · ' + linked + ' LinkedIn recommendations · ' + (entries.length - linked) + ' written references';
 
-    if (b.dataset.theme) {
-        setTheme(b.dataset.theme);
+// Only build the complete portfolio when the browser prints it.
+const printed = document.querySelector('#printed');
+window.addEventListener('beforeprint', () => {
+  printed.replaceChildren();
+  for (const person of records) {
+    printed.append(element('h2', person.name), element('p', person.role));
+    for (const entry of person.texts) {
+      printed.append(element('h3', entry.title), element('p', entry.text, 'letter'));
     }
-
-    if (b.dataset.type) {
-        type = b.dataset.type;
-        render();
-    }
-
-    if (b.id === "clear") {
-        theme = null;
-        render();
-    }
-
-    if (b.id === "reset") {
-        theme = null;
-        type = "All";
-        render();
-    }
-
-    if (b.id === "print") {
-
-        theme = null;
-        type = "All";
-
-        render();
-
-        document.querySelectorAll("details").forEach(
-            d => d.open = true
-        );
-
-        window.print();
-
-    }
-
+  }
 });
-
-render();
-
-
-/* =========================================================
-   LINKEDIN NAVIGATION
-   ========================================================= */
-
-const linkedinLink =
-    document.getElementById("linkedin-header");
-
-const linkedinFallback =
-    document.getElementById("linkedin-fallback");
-
-linkedinLink.addEventListener("click", () => {
-    linkedinFallback.hidden = false;
-});
-
-document.getElementById("dismiss-linkedin")
-    .addEventListener("click", () => {
-        linkedinFallback.hidden = true;
-    });
-
-document.getElementById("copy-linkedin")
-    .addEventListener("click", async () => {
-
-        const field = document.getElementById("linkedin-url");
-        const btn = document.getElementById("copy-linkedin");
-
-        try {
-
-            await navigator.clipboard.writeText(field.value);
-            btn.textContent = "Copied";
-
-        } catch {
-
-            field.focus();
-            field.select();
-
-            try {
-
-                btn.textContent = document.execCommand("copy")
-                    ? "Copied"
-                    : "Select and copy";
-
-            } catch {
-
-                btn.textContent = "Select and copy";
-
-            }
-
-        }
-
-    });
-
-
-})();
+window.addEventListener('afterprint', () => printed.replaceChildren());
+document.querySelector('#print').onclick = () => window.print();

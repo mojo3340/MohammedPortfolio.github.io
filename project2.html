@@ -1,78 +1,75 @@
-<!DOCTYPE HTML>
-<!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Crypto Tracker</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!doctype html>
+<html lang="en">
 
-		<!-- Header -->
-			<header id="header">
-				<a href="index.html" class="title">My FP&A Portfolio.</a>
-				<nav>
-					<ul>
-						<li><a href="index.html">Home</a></li>
-						<li><a href="index.html#three" class="active">Contact Me</a></li>
-					</ul>
-				</nav>
-			</header>
+<!-- Page title and shared assets -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto portfolio tracker | Mohammed Hussain</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body id="intro">
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+  <!-- Keyboard shortcut and site navigation -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="dark">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="images/menew.jfif" width="58" height="58" alt=""> Mohammed Hussain</a>
+      <nav aria-label="Main">
+        <a href="index.html#one">About</a>
+        <a href="references/index.html">Recommendations</a>
+        <a aria-current="location" href="index.html#two">Projects</a>
+        <a href="index.html#four">Articles</a>
+        <a href="index.html#five">Services</a>
+        <a href="index.html#three">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
 
-				<!-- Main -->
-					<section id="main" class="wrapper">
-						<div class="inner">
-							<h1 class="major">Crypto Portfolio Tracker</h1>
-							<div class="iframe-container">
-								<iframe title="CrypFolio" width="100%" height="100%" src="https://app.powerbi.com/view?r=eyJrIjoiNjhhMDQ1YjUtZGQyMi00ODI2LTgwOTQtZDlkM2ExNTU2NWVjIiwidCI6ImVmNGVkNTg4LTdiNTctNDYzOS1iMmEwLWQ5NGYyMDYxZWJmZiJ9&pageName=ReportSection" frameborder="0" allowFullScreen="true"></iframe>
-							</div>
-							<p><strong>Crypto Portfolio Profit/Loss</strong> </p>
-							<p>This dashboard combines API Keys from cryptocurrency exchanges, and uses them to track Profit and Loss against an initial coin investment.<br />
-							<strong>Why did i make this? </strong><br />
-							1. To learn how to use API keys to access and interact with live timeseries data like stock prices and crypto prices.<br />
-							2. I have an Excel version of this portfolio, and i wanted to migrate it to PowerBI so i can view it online.<br /><br />
-							<strong>How did i make this? - The Basic Setup</strong><br />
-							1. Use Coingecko API to get coin current price, and Cryptowatch API to get a live timeseries of crypto prices for the cryptochart<br />
-							2. Load the APIs into Power Query and Transform then data into format needed.<br />
-							3. Load a flat file that contains initial coin investments. This is the only manual part that needs to be updated each time you make a new transaction<br />
-							4. Create a connection in between flat file and crypto price tables.<br />
-							5. Create visuals.<br />
-							6. Upload final report to PowerBI Service and set up automated refresh schedule (every 24 hours)<br /><br />
+    <!-- Project overview and direct link -->
+    <div class="wrap block report">
+      <a href="index.html#two">← All projects</a>
+      <div class="heading">
+        <h1>Crypto portfolio tracker <span class="badge">Power BI</span></h1>
+        <a class="pill" href="https://app.powerbi.com/view?r=eyJrIjoiNjhhMDQ1YjUtZGQyMi00ODI2LTgwOTQtZDlkM2ExNTU2NWVjIiwidCI6ImVmNGVkNTg4LTdiNTctNDYzOS1iMmEwLWQ5NGYyMDYxZWJmZiJ9&amp;pageName=ReportSection" target="_blank" rel="noopener">Open report ↗</a>
+      </div>
+      <p>How did my portfolio value change over time?</p>
 
-							There is a lot of custom M code that makes this report dynamic and automated in addition to the "Basic Setup". An example is an "invoked custom function". I will release a webinar tutorial on this topic in the future.
-						
-							</p>
-						</div>
-					</section>
+      <!-- Embedded report -->
+      <iframe title="Crypto portfolio tracker" src="https://app.powerbi.com/view?r=eyJrIjoiNjhhMDQ1YjUtZGQyMi00ODI2LTgwOTQtZDlkM2ExNTU2NWVjIiwidCI6ImVmNGVkNTg4LTdiNTctNDYzOS1iMmEwLWQ5NGYyMDYxZWJmZiJ9&amp;pageName=ReportSection" allowfullscreen></iframe>
 
-			</div>
+      <!-- Expandable project notes -->
+      <details>
+        <summary>About this project</summary>
+        <p><strong>Crypto Portfolio Profit/Loss</strong> </p>
+        <p>This dashboard combines API Keys from cryptocurrency exchanges, and uses them to track Profit and Loss against an initial coin investment.<br>
+          <strong>Why did i make this? </strong><br>
+          1. To learn how to use API keys to access and interact with live timeseries data like stock prices and crypto prices.<br>
+          2. I have an Excel version of this portfolio, and i wanted to migrate it to PowerBI so i can view it online.<br><br>
+          <strong>How did i make this? - The Basic Setup</strong><br>
+          1. Use Coingecko API to get coin current price, and Cryptowatch API to get a live timeseries of crypto prices for the cryptochart<br>
+          2. Load the APIs into Power Query and Transform then data into format needed.<br>
+          3. Load a flat file that contains initial coin investments. This is the only manual part that needs to be updated each time you make a new transaction<br>
+          4. Create a connection in between flat file and crypto price tables.<br>
+          5. Create visuals.<br>
+          6. Upload final report to PowerBI Service and set up automated refresh schedule (every 24 hours)<br><br>
+          There is a lot of custom M code that makes this report dynamic and automated in addition to the "Basic Setup". An example is an "invoked custom function". I will release a webinar tutorial on this topic in the future.
+        </p>
+      </details>
+    </div>
+  </main>
 
-		<!-- Footer -->
-			<footer id="footer" class="wrapper alt">
-				<div class="inner">
-					<ul class="menu">
-						<li>&copy; Mohammed Hussain 2027. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
-				</div>
-			</footer>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+  <!-- CV, LinkedIn and navigation -->
+  <footer class="dark">
+    <div class="wrap bar">
+      <div class="actions">
+        <a class="btn" href="Mohammed_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+        <a class="btn outline" href="https://www.linkedin.com/in/mohammedafhussain/" target="_blank" rel="noopener">Contact me</a>
+      </div>
+      <a href="project3.html">Next project · Job search →</a>
+    </div>
+  </footer>
+</body>
 </html>
