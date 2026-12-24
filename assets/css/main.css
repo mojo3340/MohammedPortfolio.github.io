@@ -112,6 +112,12 @@ button { font:inherit; cursor:pointer }
 
 /* Project, article and service grids */
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); text-align:center; gap:1.6rem }
+.service-intro { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.75rem 1.5rem; margin-bottom:1.4rem }
+.service-intro p { margin:0 }
+#five .grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+@media(max-width:800px) {
+  #five .grid { grid-template-columns:1fr }
+}
 .grid .pill { display:block; margin-bottom:.55rem }
 
 /* Impact figures */
