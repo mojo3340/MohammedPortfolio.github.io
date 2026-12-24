@@ -22,7 +22,7 @@ a:hover { text-decoration-thickness:2px }
 /* Navigation and shared bars */
 .dark { background:linear-gradient(110deg,#290424,#460638); color:white }
 .dark a { color:inherit }
-.bar,nav,.brand,.actions,.heading,.logos { display:flex; align-items:center; gap:1rem; flex-wrap:wrap }
+.bar,nav,.brand,.actions,.heading { display:flex; align-items:center; gap:1rem; flex-wrap:wrap }
 .bar,.heading { justify-content:space-between }
 .bar { padding-block:1rem; border-bottom:1px solid #ffffff55 }
 .brand { font-size:1.48rem }
@@ -42,7 +42,24 @@ button { font:inherit; cursor:pointer }
 .split { display:grid; gap:2rem; grid-template-columns:repeat(2,minmax(0,1fr)) }
 .split > :last-child,.impact > div + div { border-left:1px solid var(--line); padding-left:2rem }
 .hero { grid-template-columns:1.2fr 1fr; align-items:center; padding-block:2.5rem }
-.hero .lead { border-left:5px solid var(--lilac); padding-left:1rem; font-size:1.3rem }
+.hero .lead { font-size:clamp(.94rem,1.42vw,1.12rem); letter-spacing:-.01em; text-wrap:pretty }
+@media(min-width:951px) and (max-width:1120px) {
+  .hero { grid-template-columns:1.45fr 1fr; gap:1.25rem }
+}
+
+/* Align the profile labels and values across rows. */
+.profile-facts { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.85rem 1.35rem; margin:1.4rem 0; font-size:.95rem }
+.profile-facts dt { color:var(--lilac); font-weight:700 }
+.profile-facts dd { margin:0; text-wrap:pretty }
+.profile-facts dt:nth-of-type(n+3) { padding-top:.3rem }
+.hero .actions .btn { min-width:9.75rem }
+@media(max-width:600px) {
+  .profile-facts { grid-template-columns:1fr; gap:.25rem }
+  .profile-facts dt:not(:first-child) { margin-top:.55rem }
+  .hero .actions { display:grid; grid-template-columns:1fr 1fr }
+  .hero .actions .btn { min-width:0; padding-inline:.25rem }
+}
+
 .hero blockquote { color:var(--lilac); font-size:clamp(1.05rem,1.8vw,1.35rem); font-style:italic; font-weight:600; line-height:1.4 }
 
 /* Overlay quotes in one grid cell so rotating never shifts the page. */
@@ -74,30 +91,23 @@ button { font:inherit; cursor:pointer }
 }
 .hero .actions,.actions + .grid { margin-top:1.4rem }
 /* Homepage logo sizes. Keep the source images at their original proportions. */
-.logos { margin:1.35rem 0; gap:.8rem 1rem; font-size:.9rem }
-.logos > span { flex-basis:100% }
-.logos b,.credential { display:flex; align-items:center; gap:.45rem }
-/* Blend the white logo backgrounds into the header. */
-.logos img { width:32px; height:34px; object-fit:contain; filter:grayscale(1) contrast(1.6) invert(1); mix-blend-mode:screen }
-.logos .bca-logo { width:54px }
+.logos { display:grid; grid-template-columns:1fr 1fr; gap:.5rem .8rem; font-size:.9rem }
+.logos b,.credential { display:grid; grid-template-columns:2.5rem 1fr; align-items:center; gap:.6rem }
+.logos img { width:100%; height:32px; object-fit:contain; filter:grayscale(1) contrast(1.6) invert(1); mix-blend-mode:screen }
 
 /* Credential alignment */
 .qualifications { --mark:52px; --gap:.85rem }
 .qualifications p { display:grid; grid-template-columns:var(--mark) 1fr; gap:var(--gap); align-items:center }
 .qualifications img { justify-self:center; object-fit:contain }
 .qualifications > a { display:block; margin-left:calc(var(--mark) + var(--gap)) }
-.credential { gap:.7rem; font-size:1rem }
+
 
 .cambridge-logo { width:52px; height:52px; border-radius:50% }
-.credential .cambridge-logo { flex:none }
+.credential .cambridge-logo { width:100%; height:auto }
 .acca-logo { width:25px; height:25px }
-@media(max-width:1150px) {
-  .logos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem }
-  .logos > span { grid-column:1/-1 }
-}
-@media(max-width:380px) {
-  .logos b { font-size:.8rem }
-  .logos .bca-logo { width:42px }
+@media(max-width:400px) {
+  .logos { font-size:.82rem }
+  .logos b,.credential { grid-template-columns:2rem 1fr; gap:.35rem }
 }
 
 /* Project, article and service grids */
