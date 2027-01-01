@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en" class="portfolio">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Opt in before external styles arrive so the browser can retain the outgoing page. -->
+    <style>@view-transition { navigation: auto; }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strategic Finance &amp; FP&amp;A | Mohammed Hussain</title>
+    <meta name="description" content="Explore Mohammed Hussain’s 11+ years in finance across four industries, with career highlights, projects, articles and recommendations." />
+    <!-- Shared styles and page-specific behaviour. Load the reference records before their readers. -->
+    <link rel="stylesheet" href="assets/css/main.css?v=20261230-6" />
+    <link rel="stylesheet" href="assets/css/home.css?v=20261230-5" />
+    <script defer src="assets/js/references-data.js?v=20261229-4"></script>
+    <script defer src="assets/js/main.js?v=20261230-9"></script>
+    <script defer src="assets/js/home.js?v=20261230-3"></script>
+    <noscript><style>.build { display: none; }</style></noscript>
+  </head>
+  <body id="top">
+    <!-- Direct and external homepage visits only. Hidden by default so the site works without JavaScript. -->
+    <div class="launch" hidden>
+      <div class="launch-message">
+        <div class="launch-line"><strong>12</strong> <span>months &rarr; Today</span></div>
+        <p>Receivables &rarr; Upfront cash</p>
+      </div>
+      <div class="launch-title" aria-hidden="true"></div>
+      <button type="button">Skip intro</button>
+    </div>
+    <script>
+      // Decide before the first paint. No identifier, timestamp or network request.
+      (() => {
+        const intro = document.querySelector('.launch');
+        const navigation = performance.getEntriesByType('navigation')[0];
+        if (location.hash || (navigation && navigation.type !== 'navigate') ||
+            document.referrer.startsWith(location.origin + '/') ||
+            matchMedia('print, (prefers-reduced-motion: reduce)').matches) return;
+        const events = new AbortController();
+        function finish() {
+          intro.hidden = true;
+          events.abort();
+        }
+        for (const type of ['pointerdown', 'wheel', 'keydown', 'pagehide']) {
+          window.addEventListener(type, finish, { signal: events.signal, passive: true });
+        }
+        intro.addEventListener('click', finish);
+        intro.addEventListener('animationend', event => {
+          if (event.target === intro) finish();
+        });
+        // Reserve the full phrase so typing never shifts the numeral.
+        const phrase = intro.querySelector('.launch-line span');
+        phrase.replaceChildren(...Array.from(phrase.textContent, (letter, index) => {
+          const glyph = document.createElement('span');
+          glyph.textContent = letter;
+          glyph.style.setProperty('--position', index);
+          return glyph;
+        }));
+        // Match the headline to the visible title text, excluding unused column space.
+        function alignReveal() {
+          const title = document.querySelector('.hero .professional-title');
+          if (!title || intro.hidden) return;
+          const range = document.createRange();
+          range.selectNodeContents(title);
+          const target = range.getBoundingClientRect();
+          const message = intro.querySelector('.launch-message');
+          const line = message.querySelector('.launch-line');
+          if (!line.offsetWidth || !target.width || target.top < 0 || target.bottom > innerHeight) return;
+          // Reveal the title in isolation before fading to the identical live text.
+          const landing = intro.querySelector('.launch-title');
+          const box = title.getBoundingClientRect();
+          const style = getComputedStyle(title);
+          landing.textContent = title.textContent;
+          for (const key of ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight',
+            'letterSpacing', 'textAlign', 'textWrap', 'color']) landing.style[key] = style[key];
+          Object.assign(landing.style, {
+            left: box.left + 'px', top: box.top + 'px', width: box.width + 'px'
+          });
+          const scale = Math.min(1, target.width / line.offsetWidth);
+          const x = target.left + target.width / 2 - intro.clientWidth / 2;
+          const y = target.top + target.height / 2 - intro.clientHeight / 2;
+          // The caption puts the headline above the centre of the scaling group.
+          const offset = (message.offsetHeight - line.offsetHeight) / 2 - line.offsetTop;
+          message.style.setProperty('--land-x', x + 'px');
+          message.style.setProperty('--land-y', (y + offset * scale) + 'px');
+          message.style.setProperty('--land-scale', scale);
+        }
+        intro.hidden = false;
+        document.addEventListener('DOMContentLoaded', alignReveal, { signal: events.signal });
+        window.addEventListener('resize', alignReveal, { signal: events.signal });
+        window.addEventListener('load', alignReveal, { signal: events.signal });
+        // Fallback for browsers that interrupt the animation without firing animationend.
+        const duration = parseFloat(getComputedStyle(intro).getPropertyValue('--duration'));
+        setTimeout(finish, (duration || 5000) + 350);
+      })();
+    </script>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- Site navigation -->
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="#top" aria-label="Mohammed Hussain, back to top">MH</a>
+        <a class="pill" href="https://www.linkedin.com/messaging/compose/?recipient=mohammedafhussain" aria-label="Request CV on LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer">Request CV</a>
+      </nav>
+      <div class="section-bar wrap">
+        <nav class="sections" aria-label="Portfolio sections">
+          <span class="slider" aria-hidden="true"></span>
+          <a href="#top">Overview</a>
+          <a href="#career">Experience &amp; impact</a>
+          <a href="#about">About</a>
+          <a href="#work">Projects &amp; articles</a>
+          <a href="#voices">Recommendations</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <!-- Profile and direct contact -->
+      <div class="hero wrap">
+        <div>
+          <h1>
+            Mohammed
+            <br />
+            Hussain
+          </h1>
+          <p class="professional-title">Strategic Finance &amp; FP&amp;A Leader</p>
+          <p class="intro">I’ve spent 11+ years in finance across 4 industries and 2&nbsp;countries.</p>
+          <!-- Edit availability here. The footer reuses this paragraph. -->
+          <p class="availability">
+            <strong>Preferred locations</strong><br />London&nbsp;(hybrid), Nottingham, Birmingham, Leicester, Derby&nbsp;or&nbsp;remote
+          </p>
+          <div class="actions">
+            <a
+              class="pill"
+              href="https://www.linkedin.com/messaging/compose/?recipient=mohammedafhussain"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Let&rsquo;s talk on LinkedIn (opens in a new tab)"
+            >
+              Let&rsquo;s talk
+            </a>
+            <a href="#career">See my impact ↓</a>
+          </div>
+        </div>
+        <img src="images/menew.jfif" fetchpriority="high" width="400" height="400" alt="Mohammed Hussain" />
+      </div>
+      <!-- Experience. Copy a row with its data attributes to add a role. -->
+      <section id="career" class="wrap">
+        <!-- Legacy impact links land at the same snap point as Experience. -->
+        <span id="impact" aria-hidden="true"></span>
+        <h2>Experience &amp; impact.</h2>
+
+        <div class="row" data-result="£50m budget managed" data-logo="DSLogo_small.jpg">
+          <div>
+            <strong>Digital Science</strong>
+            <p>Sep 2025 – Present</p>
+          </div>
+          <div>
+            Commercial Finance Business&nbsp;Partner
+            <p>I worked with sales, marketing and operations leaders to decide where to invest across the business.</p>
+          </div>
+        </div>
+        <div
+          class="row"
+          data-result="10× increase in liquidity"
+          data-logo="builder%20logo.png"
+        >
+          <div>
+            <strong>Builder.ai</strong>
+            <p>Jun 2022 – Apr 2025</p>
+          </div>
+          <div>
+            Strategic Finance Manager
+            <p>I negotiated payment terms that turned 12 months of receivables into upfront cash.</p>
+          </div>
+        </div>
+        <div
+          class="row"
+          data-result="$10bn EU logistics budget"
+          data-logo="amazon%20logo.png"
+        >
+          <div>
+            <strong>Amazon</strong>
+            <p>May 2019 – Oct 2021</p>
+          </div>
+          <div>
+            Senior FP&amp;A Analyst
+            <p>I modelled the cost and capacity of shifting deliveries from third-party carriers to our own network.</p>
+          </div>
+        </div>
+        <div
+          class="row"
+          data-result="£100k in additional revenue"
+          data-logo="BCALogo.jpg"
+        >
+          <div>
+            <strong>BCA Logistics</strong>
+            <p>Jan 2016 – Apr 2019</p>
+          </div>
+          <div>
+            Senior FP&amp;A Analyst
+            <p>I analysed customer profitability and helped secure a 15% price increase based on delivery volumes.</p>
+          </div>
+        </div>
+        <div class="row" data-result="M&amp;A deals up to £50m">
+          <div>
+            <strong>Miramar Services</strong>
+            <p>Mar – Dec 2015</p>
+          </div>
+          <div>
+            Corporate Finance Executive
+            <p>I managed valuations and financial due diligence for acquisitions and fundraising.</p>
+          </div>
+        </div>
+        <!-- The employer carousel is inserted before this panel. -->
+        <div class="dark impact-panel">
+          <div class="outcomes">
+            <div class="metrics" role="radiogroup" aria-label="Commercial impact">
+              <label>
+                <input type="radio" name="impact" value="budget" aria-describedby="budget-detail" checked />
+                <b>£300k</b>
+                <span>Budget preserved</span>
+              </label>
+              <label>
+                <input type="radio" name="impact" value="planning" aria-describedby="planning-detail" />
+                <b>50%</b>
+                <span>Shorter planning cycle</span>
+              </label>
+              <label>
+                <input type="radio" name="impact" value="errors" aria-describedby="errors-detail" />
+                <b>20%</b>
+                <span>Fewer month-end errors</span>
+              </label>
+            </div>
+            <div class="impact-copy">
+              <p id="budget-detail">I caught an amortisation error that would have overstated costs by £300k, keeping that budget available for strategic priorities.</p>
+              <p id="planning-detail">I built driver-based models that cut the EU planning cycle from four weeks to two.</p>
+              <p id="errors-detail">I built FP&amp;A reports that reduced month-end errors by 20% and helped the CFO and department heads allocate resources using more than 20 KPIs.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured recommendation excerpt -->
+      <div id="recommendations">
+        <figure class="wrap">
+          <blockquote>
+            “I have no hesitation in recommending Mohammed for any role that requires strategic financial
+            leadership, analytical thinking, and project management&nbsp;excellence.”
+          </blockquote>
+          <figcaption>
+            Pratik Goyal
+            <span>Former VP of Strategic Finance, Builder.ai</span>
+          </figcaption>
+          <a href="references/index.html">Read all recommendations ›</a>
+        </figure>
+      </div>
+
+      <!-- Biography and qualifications -->
+      <section class="tint" id="about">
+        <div class="wrap profile">
+          <div>
+            <h2>Who am I?</h2>
+            <p class="intro">
+              I’ve led
+              <strong>$10bn</strong>
+              and
+              <strong>£50m</strong>
+              budgets, developed finance teams and shaped investment decisions.
+            </p>
+            <p>I coached two interns who both secured permanent offers.</p>
+            <p>
+              Outside finance, I lead guided meditations and teach teams the Wim Hof breathing technique.
+            </p>
+            <details>
+              <summary>More about my background</summary>
+              <p>
+                At Digital Science, the CFO chose me to represent the company in AI forums. I’ve worked
+                across SaaS, e-commerce, logistics and automotive.
+              </p>
+            </details>
+          </div>
+          <div class="credentials">
+            <h3>Qualifications</h3>
+            <div>
+              <img src="images/cambridge.jfif" loading="lazy" decoding="async" alt="" />
+              <div>
+                <strong>Cambridge Judge Business&nbsp;School</strong>
+                <br />
+                <a href="https://www.credential.net/c6985045-530f-426b-a1ad-c0c764ca2f5d">
+                  Generative Artificial Intelligence: From Hype to Business&nbsp;Impact&nbsp;↗
+                </a>
+              </div>
+            </div>
+            <div>
+              <img src="images/ACCA%20Logo.png" loading="lazy" decoding="async" alt="" />
+              <div>
+                <strong>ACCA</strong>
+                <p>Part-qualified, four papers remaining</p>
+              </div>
+            </div>
+            <a
+              href="https://www.linkedin.com/in/mohammedafhussain/details/certifications/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              All certifications on LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- Projects, followed by published articles -->
+      <div class="wrap work" id="work">
+        <section id="projects" aria-labelledby="project-title">
+          <h2 id="project-title">Projects</h2>
+          <p>Dashboards and models I built in <strong>Power BI and Excel</strong></p>
+          <div class="samples">
+            <article id="gymshark">
+              <span class="format">Power BI dashboard</span>
+              <h3>Gymshark financial results</h3>
+              <p>Compare annual profit and assets from 2016 to 2020.</p>
+              <div class="project-actions">
+                <a class="open" href="https://app.powerbi.com/view?r=eyJrIjoiYzUxMDlhZjItOWQzMC00Y2IxLWJiMjUtMTdkYzRhZGQxYzJiIiwidCI6ImVmNGVkNTg4LTdiNTctNDYzOS1iMmEwLWQ5NGYyMDYxZWJmZiJ9&amp;pageName=ReportSectiona19d68ef29243cfd25bd" target="_blank" rel="noopener noreferrer" aria-label="View dashboard for Gymshark financial results (opens in a new tab)">View dashboard &#8599;</a>
+                <button class="build" type="button" aria-haspopup="dialog" aria-controls="gymshark-notes" aria-label="How I built it: Gymshark financial results">How I built it <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+            <article id="ifrs16">
+              <span class="format">Excel model</span>
+              <h3>IFRS 16 lease accounting</h3>
+              <p>Follow a lease from the right-of-use asset to the journal entry.</p>
+              <div class="project-actions">
+                <a class="open" href="https://onedrive.live.com/embed?cid=E084292BBF45F1DE&amp;resid=E084292BBF45F1DE%212339&amp;authkey=AKLwBGA53QlQzaE&amp;em=2" target="_blank" rel="noopener noreferrer" aria-label="View model for IFRS 16 lease accounting (opens in a new tab)">View model &#8599;</a>
+                <button class="build" type="button" aria-haspopup="dialog" aria-controls="ifrs16-notes" aria-label="How I built it: IFRS 16 lease accounting">How I built it <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+            <article id="crypto">
+              <span class="format">Power BI dashboard</span>
+              <h3>Crypto portfolio</h3>
+              <p>Track profit and loss against the original investment.</p>
+              <div class="project-actions">
+                <a class="open" href="https://app.powerbi.com/view?r=eyJrIjoiNjhhMDQ1YjUtZGQyMi00ODI2LTgwOTQtZDlkM2ExNTU2NWVjIiwidCI6ImVmNGVkNTg4LTdiNTctNDYzOS1iMmEwLWQ5NGYyMDYxZWJmZiJ9&amp;pageName=ReportSection" target="_blank" rel="noopener noreferrer" aria-label="View dashboard for Crypto portfolio (opens in a new tab)">View dashboard &#8599;</a>
+                <button class="build" type="button" aria-haspopup="dialog" aria-controls="crypto-notes" aria-label="How I built it: Crypto portfolio">How I built it <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="writing" aria-labelledby="article-title">
+          <h2 id="article-title">Published articles</h2>
+          <p>
+            My writing for
+            <strong>FP&amp;A Trends</strong>
+          </p>
+          <div class="reading">
+            <a
+              href="https://fpa-trends.com/article/financial-modelling-and-automation"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              What to automate in a financial model
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://fpa-trends.com/article/role-technical-skills-fpa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              The role of technical skills in FP&amp;A
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://fpa-trends.com/article/bridging-soft-skills-gap"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Bridging the soft skills gap in FP&amp;A
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://fpa-trends.com/article/strategies-solve-soft-skill-shortage-fpa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              How finance teams can tackle a shortage of soft skills
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </div>
+      <!-- Additional quotes from the shared reference data -->
+      <section id="voices" class="wrap">
+        <h2>Recommendations.</h2>
+        <div class="quotes"></div>
+        <a href="references/index.html">Read all recommendations ›</a>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="footer-profile">
+        <strong>Mohammed Hussain</strong>
+        <button type="button" popovertarget="footer-locations">Locations</button>
+        <div id="footer-locations" popover></div>
+      </div>
+      <a href="mailto:mohammed.hussain23@hotmail.com" target="_blank" rel="noopener noreferrer">
+        Email me
+      </a>
+      <a href="https://www.linkedin.com/in/mohammedafhussain/" target="_blank" rel="noopener noreferrer">
+        LinkedIn ↗
+      </a>
+      <button class="privacy-link" type="button" aria-haspopup="dialog" hidden>Privacy</button>
+      <a href="#top"><span>Back to top</span> ↑</a>
+    </footer>
+
+    <!-- Reusable experience detail panel -->
+    <dialog aria-labelledby="detailTitle">
+      <button class="close" aria-label="Close">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+          <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="job-heading">
+        <h2 id="detailTitle"></h2>
+        <div class="job-meta">
+          <span class="job-company"></span>
+          <span class="job-dates"></span>
+        </div>
+      </div>
+      <div class="job-detail"></div>
+    </dialog>
+    <dialog class="method" id="gymshark-notes" aria-labelledby="gymshark-title">
+      <button class="close" aria-label="Close">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+          <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="method-body">
+        <span class="format">Excel · Power Query · DAX</span>
+        <h2 id="gymshark-title">Gymshark financial results</h2>
+        <p>How did Gymshark’s profit and assets change between 2016 and 2020?</p>
+        <details>
+          <summary>The source data</summary>
+          <p>
+            I used five years of annual reports&nbsp;from
+            <a
+              href="https://find-and-update.company-information.service.gov.uk/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Companies&nbsp;House&nbsp;↗
+            </a>
+            to build a set of financial statements and supporting schedules in Excel.
+          </p>
+        </details>
+        <details>
+          <summary>Building the dashboard</summary>
+          <p>
+            I indexed the statement rows, transformed the Excel model in Power Query and used DAX and
+            matrix visuals to compare the same line items across years. I configured Power BI to refresh
+            the report daily.
+          </p>
+        </details>
+        <a class="open" href="https://app.powerbi.com/view?r=eyJrIjoiYzUxMDlhZjItOWQzMC00Y2IxLWJiMjUtMTdkYzRhZGQxYzJiIiwidCI6ImVmNGVkNTg4LTdiNTctNDYzOS1iMmEwLWQ5NGYyMDYxZWJmZiJ9&amp;pageName=ReportSectiona19d68ef29243cfd25bd" target="_blank" rel="noopener noreferrer" aria-label="View dashboard for Gymshark financial results (opens in a new tab)">View dashboard &#8599;</a>
+      </div>
+    </dialog>
+    <dialog class="method" id="ifrs16-notes" aria-labelledby="ifrs16-title">
+      <button class="close" aria-label="Close">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+          <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="method-body">
+        <span class="format">Excel · Lease model · Journal entries</span>
+        <h2 id="ifrs16-title">IFRS 16 lease accounting</h2>
+        <p>How does a six-year lease appear in the financial statements under IFRS 16?</p>
+        <details>
+          <summary>Model assumptions</summary>
+          <p>
+            I modelled a six-year lease using an 80,000 payment figure and a 6% implicit rate. The
+            example excludes direct costs and incentives. It illustrates how a lease previously
+            classified as an operating lease under IAS 17 appears on the balance sheet.
+          </p>
+        </details>
+        <details>
+          <summary>Following the calculations</summary>
+          <p>
+            Start in Workings to see how I discounted the lease payments. Notes shows the journal entries
+            for the right-of-use asset, depreciation, liability and interest. Example brings the figures
+            together in the financial&nbsp;statements.
+          </p>
+        </details>
+        <a class="open" href="https://onedrive.live.com/embed?cid=E084292BBF45F1DE&amp;resid=E084292BBF45F1DE%212339&amp;authkey=AKLwBGA53QlQzaE&amp;em=2" target="_blank" rel="noopener noreferrer" aria-label="View model for IFRS 16 lease accounting (opens in a new tab)">View model &#8599;</a>
+      </div>
+    </dialog>
+    <dialog class="method" id="crypto-notes" aria-labelledby="crypto-title">
+      <button class="close" aria-label="Close">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+          <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="method-body">
+        <span class="format">Power Query · M · Price APIs</span>
+        <h2 id="crypto-title">Crypto portfolio</h2>
+        <p>How did my portfolio’s value change relative to what I invested?</p>
+        <details>
+          <summary>From spreadsheet to dashboard</summary>
+          <p>
+            I moved my Excel tracker into Power BI so I could check portfolio performance online. I used
+            CoinGecko for current prices and Cryptowatch for historical prices.
+          </p>
+        </details>
+        <details>
+          <summary>Connecting prices to investments</summary>
+          <p>
+            I transformed price data using Power Query and custom M functions, then linked each asset to
+            my investment records. I updated the transaction file manually and scheduled a daily refresh
+            in Power BI.
+          </p>
+        </details>
+        <a class="open" href="https://app.powerbi.com/view?r=eyJrIjoiNjhhMDQ1YjUtZGQyMi00ODI2LTgwOTQtZDlkM2ExNTU2NWVjIiwidCI6ImVmNGVkNTg4LTdiNTctNDYzOS1iMmEwLWQ5NGYyMDYxZWJmZiJ9&amp;pageName=ReportSection" target="_blank" rel="noopener noreferrer" aria-label="View dashboard for Crypto portfolio (opens in a new tab)">View dashboard &#8599;</a>
+      </div>
+    </dialog>
+  </body>
+</html>

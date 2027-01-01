@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Opt in before external styles arrive so the browser can retain the outgoing page. -->
+    <style>@view-transition { navigation: auto; }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recommendations · Mohammed Hussain</title>
+    <meta name="description" content="Read recommendations for Mohammed Hussain and filter them by leadership, analysis, communication or mentoring." />
+    <!-- Shared styles and page-specific behaviour. Load the reference records before their readers. -->
+    <link rel="stylesheet" href="../assets/css/main.css?v=20261230-6" />
+    <link rel="stylesheet" href="../assets/css/pages.css?v=20261230-9" />
+    <script defer src="../assets/js/references-data.js?v=20261229-4"></script>
+    <script defer src="../assets/js/main.js?v=20261230-9"></script>
+    <script defer src="../assets/js/references.js?v=20261229-3"></script>
+  </head>
+  <body class="references">
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- Site navigation -->
+    <header>
+      <div class="wrap">
+        <div class="bar">
+          <a class="brand" href="../index.html#top">Mohammed Hussain</a>
+          <details class="site-menu">
+            <summary aria-label="Portfolio navigation">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </summary>
+            <nav aria-label="Portfolio">
+              <a href="../index.html#top">Overview</a>
+              <a href="../index.html#career">Experience &amp; impact</a>
+              <a href="../index.html#about">About me</a>
+              <a href="../index.html#work">Projects &amp; articles</a>
+              <a href="index.html">Recommendations</a>
+            </nav>
+          </details>
+          <a class="btn" href="https://www.linkedin.com/messaging/compose/?recipient=mohammedafhussain" aria-label="Request CV on LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer">Request CV</a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="intro wrap">
+        <h1>Recommendations</h1>
+        <h2 id="skill-label">Filter by skill</h2>
+        <div class="strip">
+          <span class="slider" aria-hidden="true"></span>
+          <div class="tabs" id="filters" role="group" aria-labelledby="skill-label"></div>
+        </div>
+        <p role="status" id="match-count"></p>
+      </div>
+      <section class="surface" aria-label="Recommendations by person">
+        <div class="wrap">
+          <!-- Desktop reader, responsive list and complete print view -->
+          <div class="reader">
+            <div id="people"></div>
+            <aside id="preview" aria-label="Selected recommendation"></aside>
+          </div>
+          <div class="tools">
+            <span id="counts"></span>
+            <button id="print">Print portfolio</button>
+          </div>
+          <div id="printed"></div>
+          <noscript>
+            <a
+              href="https://www.linkedin.com/in/mohammedafhussain/details/recommendations/"
+              target="_blank"
+              rel="noopener"
+            >
+              Read on LinkedIn ↗
+            </a>
+          </noscript>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <strong>Mohammed Hussain</strong>
+      <a href="../index.html#work">Projects</a>
+      <a href="index.html">Recommendations</a>
+      <button class="privacy-link" type="button" aria-haspopup="dialog" hidden>Privacy</button>
+      <a
+        href="https://www.linkedin.com/messaging/compose/?recipient=mohammedafhussain"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn"
+        aria-label="Let’s talk on LinkedIn (opens in a new tab)"
+      >
+        Let’s talk
+      </a>
+    </footer>
+  </body>
+</html>

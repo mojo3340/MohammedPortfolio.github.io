@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Portfolio website | Maintenance guide</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eee;
+        color: #1d1d1f;
+        font:
+          10.5pt/1.4 "Segoe UI",
+          sans-serif;
+        print-color-adjust: exact;
+      }
+      article {
+        width: 210mm;
+        height: 296.5mm;
+        background: white;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        padding: 14mm 15mm;
+        break-after: page;
+      }
+      article:last-child {
+        break-after: auto;
+      }
+      header,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        color: #0066cc;
+        font-size: 9pt;
+        letter-spacing: 1px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 8mm 0 3mm;
+        font-size: 28pt;
+        letter-spacing: -1.5px;
+        line-height: 1.1;
+      }
+      p {
+        margin: 0;
+      }
+      dl {
+        margin: 6mm 0;
+      }
+      dl div {
+        padding: 3mm 0;
+        display: grid;
+        grid-template-columns: 49mm 1fr;
+        gap: 4mm;
+        border-top: 1px solid #ddd;
+      }
+      dt {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      dd {
+        margin: 0;
+        white-space: pre-line; overflow-wrap: anywhere;
+      }
+      aside {
+        padding: 4mm 5mm;
+        border-radius: 4mm;
+        background: #f5f5f7;
+      }
+      strong {
+        display: block;
+        margin-bottom: 1mm;
+      }
+      footer {
+        margin-top: auto;
+        padding-top: 4mm;
+        color: #505564;
+      }
+      @media screen {
+        article {
+          margin-bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article>
+      <header><span>Mohammed Hussain</span><span>Maintenance guide / Site map</span></header>
+      <h1>Find the right file</h1>
+      <p>The portfolio has two portfolio pages. Edit the files directly in UTF-8. No build step or package installation is needed. Start with the smallest change that covers your task.</p>
+      <dl>
+        <div>
+          <dt>Homepage</dt>
+          <dd>index.html contains the profile, career history, impact figures, featured quote, qualifications, projects, articles and contact links. The intro script runs near the top of this file.</dd>
+        </div>
+        <div>
+          <dt>Project dialogs</dt>
+          <dd>The three project dialogs and their external report links are in index.html.</dd>
+        </div>
+        <div>
+          <dt>Recommendation reader</dt>
+          <dd>references/index.html holds the filter group, reader and print controls. Paths such as ../index.html go up one directory to the site root.</dd>
+        </div>
+        <div>
+          <dt>Recommendation data</dt>
+          <dd>assets/js/references-data.js supplies the reader and homepage carousel. Keep it before the scripts that use it. The homepage’s featured quote is also written directly in index.html.</dd>
+        </div>
+        <div>
+          <dt>Shared styles</dt>
+          <dd>In assets/css/, main.css defines colours, spacing, focus styles and the sliding indicator. home.css controls the homepage. pages.css styles the recommendations page and the recommendation print view.</dd>
+        </div>
+        <div>
+          <dt>Interactions</dt>
+          <dd>In assets/js/, main.js handles button feedback, navigation transitions, the subpage menu and tab indicator. home.js runs the galleries, dialogs, section tracking and project disclosure. references.js handles selection, filtering and printing.</dd>
+        </div>
+        <div>
+          <dt>Images</dt>
+          <dd>Keep the portrait at images/menew.jfif or change its src, dimensions and alt text together.</dd>
+        </div>
+      </dl>
+      <aside><strong>Before you edit</strong>Review the working changes in Git. Search the whole folder for repeated links and filenames. If you edit a shared asset, update its version in every page that loads it. See page 5.</aside>
+      <footer><span>29 Dec 2026 · Rev 05</span><span>01 / 05</span></footer>
+    </article>
+    <article>
+      <header><span>Mohammed Hussain</span><span>Maintenance guide / Homepage</span></header>
+      <h1>Edit the homepage</h1>
+      <p>Use index.html for the content. Keep #top, #career, #about, #work and #voices aligned with the sticky navigation. The active indicator follows scrolling and section links.</p>
+      <dl>
+        <div>
+          <dt>First visit</dt>
+          <dd>The intro plays on direct and external visits without saving a flag. It skips reloads, section links, internal returns, history navigation and reduced motion. A key, wheel movement or pointer press should dismiss it.</dd>
+        </div>
+        <div>
+          <dt>Profile and locations</dt>
+          <dd>Edit .hero and the page description when your role or experience changes. The header switches from MH to your name as the heading leaves view. Edit .availability once. home.js copies it to the footer and Locations popover.</dd>
+        </div>
+        <div>
+          <dt>Experience cards</dt>
+          <dd>Duplicate a full #career .row. Keep the employer and dates in the first block, then the job title text and detail paragraph in the second. Set data-result and data-logo. Use an image filename with %20 for spaces. The fallback initials are MS.</dd>
+        </div>
+        <div>
+          <dt>Dialogs and galleries</dt>
+          <dd>Open each card and check the result, dates and logo. Close with Escape, the close button or a click outside. Test swiping, arrow buttons and the left and right keys with the gallery focused. Check the first and last counters.</dd>
+        </div>
+        <div>
+          <dt>Commercial impact</dt>
+          <dd>Update £300k, 50% and 20% with their explanations in .impact-copy. Each radio’s aria-describedby points to its paragraph ID. Keep budget, planning and errors aligned with home.css. Select a label or swipe across the explanation.</dd>
+        </div>
+        <div>
+          <dt>Profile and credentials</dt>
+          <dd>Check the biography, articles and qualification links. The portrait loads at high priority. Scroll to the Cambridge and ACCA logos to check lazy loading. If a new logo is rectangular, adjust the square aspect ratio in home.css.</dd>
+        </div>
+        <div>
+          <dt>Featured quote</dt>
+          <dd>Pratik Goyal appears in #recommendations. The #voices carousel contains the other six people. Page 4 explains how to change the feature without repeating a name.</dd>
+        </div>
+      </dl>
+      <aside><strong>Check the anchors</strong>Recommendations in the menu goes to #voices. The featured quote sits earlier in the page. Both Read all recommendations links should open references/index.html.</aside>
+      <footer><span>29 Dec 2026 · Rev 05</span><span>02 / 05</span></footer>
+    </article>
+    <article>
+      <header><span>Mohammed Hussain</span><span>Maintenance guide / Projects</span></header>
+      <h1>Project links and build notes</h1>
+      <p>Keep reports on Microsoft and the explanations on the homepage.</p>
+      <dl>
+        <div>
+          <dt>Direct links</dt>
+          <dd>Use /#gymshark, /#ifrs16 and /#crypto to open the corresponding homepage dialogs.</dd>
+        </div>
+        <div>
+          <dt>Replace a report</dt>
+          <dd>Update the .open links in both the card and its dialog in index.html. Keep target="_blank" and rel="noopener noreferrer". Use &amp;amp; for each ampersand in HTML URLs.</dd>
+        </div>
+        <div>
+          <dt>Build notes</dt>
+          <dd>Each .build button identifies its dialog through aria-controls. Edit the tools, title, question and expandable explanations in that dialog.</dd>
+        </div>
+        <div>
+          <dt>Add a project</dt>
+          <dd>Copy a card and its dialog. Give the article, dialog and heading unique IDs and update aria-controls and aria-labelledby.</dd>
+        </div>
+        <div>
+          <dt>Homepage controls</dt>
+          <dd>All three cards appear in .samples. Check the external links and test each build dialog at desktop and mobile widths.</dd>
+        </div>
+        <div>
+          <dt>Articles</dt>
+          <dd>Duplicate a link inside #writing .reading. Replace its text and URL. External articles open in a new tab. Internal project links stay in the same tab.</dd>
+        </div>
+      </dl>
+      <aside><strong>Test signed out</strong>Test both external links for each project in a private window. Confirm that the report works without your account and that its data is suitable for public access.</aside>
+      <footer><span>29 Dec 2026 · Rev 05</span><span>03 / 05</span></footer>
+    </article>
+    <article>
+      <header><span>Mohammed Hussain</span><span>Maintenance guide / Recommendations</span></header>
+      <h1>Maintain the reader</h1>
+      <p>Seven people appear in the reader. Five recommendations come from LinkedIn. Pratik Goyal and Miramar Services have attributed excerpts. Rajat Raizada’s matching versions appear once.</p>
+      <dl>
+        <div>
+          <dt>Edit a record</dt>
+          <dd>In assets/js/references-data.js, copy a complete window.references entry. Give it a unique id. Update name, initials, role, themes, skill, excerpt, quote, sources and texts. The first matching record becomes the initial selection.</dd>
+        </div>
+        <div>
+          <dt>Quote and full text</dt>
+          <dd>The preview uses quote. Each texts item has a title and text for the expandable section and print view. Preserve the author’s wording. Escape backticks and interpolation markers in JavaScript template strings.</dd>
+        </div>
+        <div>
+          <dt>Attribution</dt>
+          <dd>Use sources: ["LinkedIn"] for a LinkedIn post. For a standalone excerpt use an empty sources array and the title Recommendation excerpt. Omit salutations, contact details, signatures and application-specific wording.</dd>
+        </div>
+        <div>
+          <dt>Featured person</dt>
+          <dd>Update the static quote, name and role in index.html under #recommendations. In home.js, change the exclusion ref.id === 'pratik' to the new featured ID. Check that each author appears once across the feature and carousel.</dd>
+        </div>
+        <div>
+          <dt>Filter by skill</dt>
+          <dd>The topics map in references.js matches themes. Leadership uses Trusted leadership. Analysis uses Finance transformation or Commercial strategy. Communication uses Stakeholder influence. Mentoring uses Developing others.</dd>
+        </div>
+        <div>
+          <dt>Desktop and mobile</dt>
+          <dd>On desktop, hover or focus a name to preview it. Click to pin, then click again or choose Unpin preview. At 950px and below, tap a name to read beneath it. Expanding a recommendation pins it. Changing filters resets the selection.</dd>
+        </div>
+        <div>
+          <dt>Counts and print</dt>
+          <dd>Expect All 7, Leadership 5, Analysis 5, Communication 3 and Mentoring 2. The summary below the reader counts everyone. Print portfolio includes all seven people even when a filter is active. Check print preview before saving.</dd>
+        </div>
+      </dl>
+      <aside><strong>Public content</strong>Every value in references-data.js can be read by visitors, including collapsed text. Check permission before publishing excerpts. Keep original letters outside the website.</aside>
+      <footer><span>29 Dec 2026 · Rev 05</span><span>04 / 05</span></footer>
+    </article>
+    <article>
+      <header><span>Mohammed Hussain</span><span>Maintenance guide / Release checklist</span></header>
+      <h1>Test and publish</h1>
+      <p>Run through this list after editing. Use a narrow phone layout and a desktop window. Check the published version again after deployment.</p>
+      <dl>
+        <div>
+          <dt>1   Review the changes</dt>
+          <dd>Inspect the Git diff and untracked files. Include only intended pages, images, scripts and styles. Preserve CNAME for www.mohammedh.co. Keep private drafts and original letters out of the publishing folder.</dd>
+        </div>
+        <div>
+          <dt>2   Refresh asset URLs</dt>
+          <dd>Change the ?v= suffix wherever an edited CSS or JS file is loaded. main.css and main.js appear on both portfolio pages. pages.css appears on the recommendations page. references-data.js appears on the homepage and the reader. Search by filename to catch every copy.</dd>
+        </div>
+        <div>
+          <dt>3   Test the homepage</dt>
+          <dd>Try 320px, 390px, 768px and a desktop width. Check the intro, sticky navigation, keyboard focus, dialogs, impact figures, galleries, project dialogs and footer. Test reduced motion. Test both Request CV buttons. Check the credential, email and LinkedIn destinations.</dd>
+        </div>
+        <div>
+          <dt>4   Test the subpages</dt>
+          <dd>Check the menu and Escape key. Open all three project dialogs, expand the notes and test the report links. In the reader, try every filter, pin and unpin a person, expand text and print. Check for sideways page overflow.</dd>
+        </div>
+        <div>
+          <dt>5   Publish and verify</dt>
+          <dd>Commit the intended files and push to the branch configured for GitHub Pages. Check the deployment result. Visit www.mohammedh.co, each project link and /references/index.html directly. Check report access signed out.</dd>
+        </div>
+        <div>
+          <dt>6   Recover if needed</dt>
+          <dd>If a release breaks a page, identify the change that caused it. Revert that commit or prepare a targeted fix. Preserve unrelated changes. Publish again and retest the affected pages.</dd>
+        </div>
+        <div>
+          <dt>7   Update this guide</dt>
+          <dd>Edit docs/maintenance-guide.html and update the revision. Open the saved HTML file in a browser and check all five sections against the current site.</dd>
+        </div>
+      </dl>
+      <aside><strong>Before sharing</strong>Check that all headings, rows and footers are fully visible. The guide is independent of the website. Decide whether to include it in the public deployment.</aside>
+      <footer><span>29 Dec 2026 · Rev 05</span><span>05 / 05</span></footer>
+    </article>
+  </body>
+</html>

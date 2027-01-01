@@ -1,0 +1,275 @@
+/* Shared palette, scale, accessible navigation and motion for both portfolio pages. */
+:root {
+  /* Shared palette from the Apple Design System references/colors.md. */
+  --ink: #1d1d1f;
+  --body: #333333;
+  --paper: #ffffff;
+  --soft: #f5f5f7;
+  --dark: #272729;
+  --muted: #cccccc;
+  --blue: #0066cc;
+  --focus: #0071e3;
+  --blue-on-dark: #2997ff;
+  --pearl: #fafafc;
+  --chip: #d2d2d7;
+  --subtle: #7a7a7a;
+  --scrim: rgba(0, 0, 0, 0.45);
+  --line: 1px solid #e0e0e0;
+  --pill: 9999px;
+  --curve: 24px;
+  --xs: 4px;
+  --s: 8px;
+  --m: 16px;
+  --g: 24px;
+  --l: 32px;
+  --xl: 48px;
+  --space: clamp(64px, 8vw, 112px);
+  --display: clamp(48px, 7.9vw, 100px);
+  --title: clamp(36px, 5vw, 60px);
+  --lead: clamp(20px, 2vw, 26px);
+  --small: 14px;
+  --text: 17px;
+  --tap: 44px;
+  --motion: 200ms ease-out;
+}
+.slider {
+  position: absolute;
+  inset: 5px auto 5px 0;
+  background: var(--paper);
+  border-radius: var(--pill);
+  z-index: -1;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sections.ready .slider, .references .ready .slider {
+    transition: transform 240ms ease-out, width 240ms ease-out;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+.wrap {
+  width: min(1060px, 100% - 48px);
+  margin: auto;
+}
+body, dialog {
+  background: var(--paper);
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: var(--xs);
+}
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+[hidden] {
+  display: none !important;
+}
+.skip {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  z-index: 10;
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 12px;
+  transform: translateY(-180%);
+}
+.skip:focus {
+  transform: none;
+}
+/* Scroll effects, page transitions and reduced-motion alternatives. */
+@media (prefers-reduced-motion: no-preference) {
+  html.portfolio {
+    scroll-snap-type: y mandatory;
+  }
+  .portfolio :is(.hero, #career, #recommendations, #about, #work, #voices) {
+    scroll-snap-align: start;
+  }
+  /* Stacked columns need their own landing points within the same navigation section. */
+  @media (max-width: 980px) {
+    .portfolio #writing {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+  }
+  @media (max-width: 760px) {
+    .portfolio .credentials {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      scroll-margin-top: var(--g);
+    }
+  }
+  .portfolio footer {
+    scroll-snap-align: end;
+  }
+  .portfolio :is(.pill, .tile, .samples a, .controls button):active {
+    transform: none;
+  }
+  .portfolio dialog[open] {
+    animation: none;
+  }
+  /* The destination document styles both snapshots. Keep the subpage on top
+     in both directions so returning reveals the homepage beneath it. */
+  ::view-transition-group(root) { animation-duration: 560ms; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation-duration: 560ms;
+    animation-timing-function: cubic-bezier(.22,.75,.18,1);
+    animation-fill-mode: both;
+  }
+  ::view-transition-old(root) { animation-name: recede-home; }
+  ::view-transition-new(root) { animation-name: open-detail; }
+  html.portfolio::view-transition-old(root) {
+    z-index: 1;
+    animation-name: close-detail;
+    animation-timing-function: cubic-bezier(.4,0,.25,1);
+  }
+  html.portfolio::view-transition-new(root) {
+    z-index: 0;
+    animation-name: reveal-home;
+  }
+  @keyframes open-detail {
+    from { transform: scale(.58); opacity: 0; border-radius: 48px; }
+    32% { opacity: 1; }
+    to { transform: scale(1); opacity: 1; border-radius: 0; }
+  }
+  @keyframes close-detail {
+    from { transform: scale(1); opacity: 1; border-radius: 0; }
+    50% { opacity: 1; }
+    to { transform: scale(.58); opacity: 0; border-radius: 48px; }
+  }
+  @keyframes recede-home {
+    to { transform: scale(.93); filter: brightness(.76); }
+  }
+  @keyframes reveal-home {
+    from { transform: scale(.93); filter: brightness(.76); }
+  }
+  @keyframes press {
+    to {
+      scale: 0.88;
+    }
+  }
+  @keyframes rebound {
+    0% {
+      scale: 0.88;
+    }
+    45% {
+      scale: 1.055;
+    }
+    72% {
+      scale: 0.985;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+  :is(.btn, .pill).pressed {
+    animation: press 85ms ease-out both;
+  }
+  :is(.btn, .pill).rebound {
+    animation: rebound 360ms ease-out both;
+  }
+  /* Keep snap geometry independent of the animated content. */
+  /* The final section cannot always reach the snap line. Keep its text at native scale. */
+  @supports (animation-timeline: view()) {
+    @keyframes section-zoom {
+      from {
+        scale: 0.79;
+        opacity: 0.42;
+      }
+      to {
+        scale: 1;
+        opacity: 1;
+      }
+    }
+    .portfolio :is(#career, #about, #work) {
+      view-timeline: --section block;
+      view-timeline-inset: 146px 0;
+    }
+    .portfolio :is(#career, #about, #work) > :not(script) {
+      transform-origin: 50% 0;
+      animation: section-zoom cubic-bezier(0.38, 0.08, 0.45, 1) both;
+      animation-timeline: --section;
+      animation-range: cover 0% exit-crossing -12vh;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Balance short copy, including headings, at the available column width. */
+body :is(h1, h2, h3, p, blockquote, figcaption, summary, small, strong, .role, .tile,
+  .row div, .tools span, .reader span, .credentials a, .samples span, .intro,
+  .availability, .reading a, .reference-sources a) {
+  text-wrap: balance;
+}
+body .letter {
+  text-wrap: pretty;
+}
+
+/* Shared footer notice */
+footer.wrap { flex-wrap: wrap; }
+footer .privacy-link {
+  background: transparent;
+  color: var(--blue);
+  padding: 0;
+  min-height: var(--tap);
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.privacy-link:hover { text-decoration: underline; }
+html:has(.privacy-notice[open]) { overflow: hidden; }
+dialog.privacy-notice {
+  width: min(540px, 92vw);
+  max-height: 84dvh;
+  border: 0;
+  border-radius: var(--curve);
+  padding: 0;
+  color: var(--ink);
+  overflow: hidden;
+}
+.privacy-notice[open] { display: flex; flex-direction: column; }
+.privacy-notice::backdrop { background: var(--scrim); backdrop-filter: blur(8px); }
+.privacy-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 12px 22px;
+  border-bottom: var(--line);
+}
+.privacy-heading h2 { font-size: 24px; margin: 0; }
+.privacy-heading button {
+  border: none;
+  border-radius: 50%;
+  width: var(--tap);
+  height: var(--tap);
+  background: var(--soft);
+  font-size: 24px;
+  color: inherit;
+  cursor: pointer;
+}
+.privacy-copy {
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: 18px 22px 24px;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.privacy-copy:focus-visible { outline-offset: -3px; }
+.privacy-copy h3 { margin: 18px 0 6px; font-size: 18px; }
+.privacy-copy p { text-wrap: pretty; margin: 0; }
+.privacy-copy p + p { margin-top: 10px; }
